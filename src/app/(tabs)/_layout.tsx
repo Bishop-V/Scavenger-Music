@@ -1,7 +1,6 @@
-import { View, StyleSheet } from "react-native";
-import { Tabs } from "expo-router";
 import { BottomTabBar } from "expo-router/js-tabs";
-
+import { Tabs } from "expo-router";
+import { StyleSheet, View } from "react-native";
 import global, { useTheme } from "@/style/global";
 import { useFontStyles } from "@/style/text";
 import { HomeHeaderRight } from "@/components/header/HomeHeader";
@@ -86,6 +85,21 @@ export default function TabLayout() {
           headerTitle: "",
           tabBarIcon: ({ color, focused }) => (
             <View style={[styles.focusPill, focused && focusHighlight]}>
+              <MaterialCommunityIcons
+                name={"magnify"}
+                style={global.icon}
+                color={color}
+              />
+            </View>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="play"
+        options={{
+          title: "play",
+          tabBarIcon: ({ color, focused }) => (
+            <View style={[styles.focusPill, focused && styles.focusHighlight]}>
               <MaterialCommunityIcons
                 name={"magnify"}
                 style={global.icon}

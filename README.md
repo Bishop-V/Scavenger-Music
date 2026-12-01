@@ -1,56 +1,38 @@
-# Welcome to your Expo app 👋
+## What is our app?
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Scavenger Music is an Android music app made with React. It is designed for
+organizing and playing music stored locally. You can browse playlists and songs
+in the Library, search for music on the Search page, and find a currated
+selection on the Home page. The app comes with scavenger inspired themes that
+may be swapped between in settings.
 
-## Get started
+Our app is themed around Scavengers (In particular, Necrophages) since you need
+to "scavenge" music for use in the app.
 
-1. Install dependencies
+## Instructions for installing/running
 
-   ```bash
-   npm install
-   ```
+### Required tools
 
-2. Start the app
+- Node.js and npm
+- An Android emulator or and Android phone with Expo Go installed.
 
-   ```bash
-   npx expo start
-   ```
+### Install and run
 
-In the output, you'll find options to open the app in a
+From the project folder run:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+`npm ci` `npm start`
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Once started, press "a" to open in a running Android emulator, or scan the QR
+code in Expo Go.
 
-## Get a fresh project
+## Team members
 
-When you're ready, run:
+Made by: Anastasia Barter, Iris Dunbar, Ash Burn, and Ashley Hearn
 
-```bash
-npm run reset-project
-```
+## Attribution
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Font
 
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+[Special Gothic](https://fonts.google.com/specimen/Special+Gothic?preview.script=Latn)
+by Alistair McCready. © 2023 The Special Gothic Project Authors.
+[SIL Open Font License 1.1](https://github.com/google/fonts/blob/main/ofl/specialgothic/OFL.txt)

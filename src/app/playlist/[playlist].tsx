@@ -1,16 +1,13 @@
-import { useLocalSearchParams } from "expo-router";
+import { Stack, useLocalSearchParams } from "expo-router";
 import { View } from "react-native";
-import { useTheme } from "@/style/global";
-import { AppText } from "@/style/typography";
+import { AppText } from "@/style/text";
 export default function PlaylistPage() {
   const { playlist } = useLocalSearchParams<{ playlist: string }>();
-  const t = useTheme();
 
   return (
     <View>
-      <AppText variant="title" style={{ color: t.text }}>
-        {playlist}
-      </AppText>
+      <Stack.Screen options={{ title: "placeholder" }} />
+      <AppText title>{playlist}</AppText>
     </View>
   );
 }

@@ -1,19 +1,19 @@
 import { useEffect } from "react";
 import { Stack } from "expo-router";
 import { useTheme, loadTheme } from "@/style/global";
-import { TypographyProvider, useTypography } from "@/style/typography";
+import { FontProvider, useFontStyles } from "@/style/text";
 
 export default function RootLayout() {
   return (
-    <TypographyProvider>
+    <FontProvider>
       <RootNavigator />
-    </TypographyProvider>
+    </FontProvider>
   );
 }
 
 function RootNavigator() {
   const t = useTheme();
-  const typography = useTypography();
+  const fonts = useFontStyles();
   useEffect(() => {
     loadTheme();
   }, []);
@@ -21,7 +21,7 @@ function RootNavigator() {
     <Stack
       screenOptions={{
         headerStyle: { backgroundColor: t.bg },
-        headerTitleStyle: typography.title,
+        headerTitleStyle: fonts.title,
         headerTintColor: t.text,
         headerShadowVisible: false,
         contentStyle: { backgroundColor: t.bg },

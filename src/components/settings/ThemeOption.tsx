@@ -1,5 +1,8 @@
-import { Text, View, StyleSheet, Pressable } from "react-native";
-import global, { useTheme, setTheme, colors } from "@/style/global";
+import { View, StyleSheet, Pressable } from "react-native";
+import { useTheme, setTheme, colors } from "@/style/global";
+import { AppText } from "@/style/typography";
+
+const swatches = ["bg", "primary", "text", "card", "cardBorder"] as const;
 
 export const ThemeOption = ({ name }: { name: keyof typeof colors }) => {
   const t = useTheme();
@@ -9,16 +12,17 @@ export const ThemeOption = ({ name }: { name: keyof typeof colors }) => {
       onPress={() => setTheme(name)}
       style={[{ backgroundColor: t.card }, styles.main]}
     >
-      <Text style={[{ color: t.text }, styles.title]}>{name}</Text>
+      <AppText variant="title" style={[{ color: t.text }, styles.title]}>
+        {name}
+      </AppText>
 
       <View style={styles.colorPalette}>
-        <View style={[styles.themePart, { backgroundColor: theme.bg }]} />
-        <View style={[styles.themePart, { backgroundColor: theme.primary }]} />
-        <View style={[styles.themePart, { backgroundColor: theme.text }]} />
-        <View style={[styles.themePart, { backgroundColor: theme.card }]} />
-        <View
-          style={[styles.themePart, { backgroundColor: theme.cardBorder }]}
-        />
+        {swatches.map((swatch) => (
+          <View
+            key={swatch}
+            style={[styles.themePart, { backgroundColor: theme[swatch] }]}
+          />
+        ))}
       </View>
     </Pressable>
   );
@@ -26,21 +30,20 @@ export const ThemeOption = ({ name }: { name: keyof typeof colors }) => {
 
 const styles = StyleSheet.create({
   main: {
-    width: "auto",
-    alignSelf: "flex-start",
-    gap: "8%",
-    paddingVertical: "2%",
-    paddingHorizontal: "2%",
-    marginVertical: "2%",
-    marginHorizontal: "2%",
-    borderRadius: 15,
+    flexBasis: "45%",
+    flexGrow: 1,
+    gap: 10,
+    padding: 12,
+    borderRadius: 12,
   },
   themePart: {
-    height: 24,
-    aspectRatio: 1,
+    flex: 1,
+    height: 20,
+    borderRadius: 4,
   },
   colorPalette: {
     flexDirection: "row",
+    gap: 4,
   },
   title: {
     textTransform: "capitalize",

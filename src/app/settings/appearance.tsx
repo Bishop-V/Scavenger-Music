@@ -1,39 +1,37 @@
-import {
-  Text,
-  View,
-  StyleSheet,
-  ScrollView,
-  Pressable,
-  Appearance,
-} from "react-native";
-import { useRouter } from "expo-router";
-import { ComponentProps } from "react";
+import { View, StyleSheet, ScrollView } from "react-native";
 import global, { useTheme, colors } from "@/style/global";
-import SettingsElement from "@/components/SettingsElement";
+import { AppText } from "@/style/typography";
 import { ThemeOption } from "@/components/settings/ThemeOption";
 
-export default function appearance() {
-  const router = useRouter();
+export default function Appearance() {
   const t = useTheme();
 
   return (
-    <ScrollView style={[{ backgroundColor: t.bg }]}>
-      {/* theme select */}
-      <View>
-        <Text style={[{ color: t.text }, global.header1]}> Color themes </Text>
+    <ScrollView
+      style={{ backgroundColor: t.bg }}
+      contentContainerStyle={styles.content}
+    >
+      <AppText variant="title" style={[{ color: t.text }, global.header1]}>
+        Color themes
+      </AppText>
 
-        <View style={[styles.ThemeSelect]}>
-          {Object.keys(colors).map((name) => (
-            <ThemeOption key={name} name={name as keyof typeof colors} />
-          ))}
-        </View>
+      <View style={styles.themeSelect}>
+        {Object.keys(colors).map((name) => (
+          <ThemeOption key={name} name={name as keyof typeof colors} />
+        ))}
       </View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  ThemeSelect: {
+  content: {
+    padding: 16,
+    gap: 12,
+  },
+  themeSelect: {
     flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 12,
   },
 });

@@ -1,14 +1,15 @@
-import { Text, View, StyleSheet } from "react-native";
-import global, { useTheme } from "@/style/global";
+import { View } from "react-native";
+import { useTheme } from "@/style/global";
+import { AppText } from "@/style/typography";
 
 export default function SongInfo() {
   const t = useTheme();
   return (
-    <View style={[]}>
-      <Text style={[{ color: t.text }]}>Brakhage</Text>
-      <Text style={[{ color: t.text }]}>Dots and Loops - Stereolab</Text>
+    <View>
+      <AppText variant="title" style={{ color: t.text }}>
+        Brakhage
+      </AppText>
+      <AppText style={{ color: t.text }}>Dots and Loops - Stereolab</AppText>
     </View>
   );
 }
-
-const styles = StyleSheet.create({});

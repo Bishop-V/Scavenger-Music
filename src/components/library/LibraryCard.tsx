@@ -1,7 +1,7 @@
 import { ComponentProps } from "react";
 import { StyleSheet, Pressable } from "react-native";
 import { useTheme } from "@/style/global";
-import { AppText } from "@/style/typography";
+import { AppText } from "@/style/text";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router, type Href } from "expo-router";
 
@@ -16,7 +16,7 @@ export default function LibraryCard({ icon, title, href }: Props) {
   return (
     <Pressable style={styles.row} onPress={() => router.navigate(href)}>
       <MaterialCommunityIcons name={icon} size={52} color={t.text} />
-      <AppText variant="title" style={[styles.title, { color: t.text }]}>
+      <AppText title style={styles.title}>
         {title}
       </AppText>
     </Pressable>

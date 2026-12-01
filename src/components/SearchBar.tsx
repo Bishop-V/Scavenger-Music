@@ -1,8 +1,8 @@
 //Skeleton for settings options.
 import global, { useTheme } from "@/style/global";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { StyleSheet, TextInput, View } from "react-native";
-
+import { StyleSheet, View } from "react-native";
+import { AppTextInput } from "@/style/text";
 export default function SearchBar({
   value,
   onChangeText,
@@ -23,8 +23,8 @@ export default function SearchBar({
           name="magnify"
           style={[global.icon, { color: t.text }]}
         ></MaterialCommunityIcons>
-        <TextInput
-          style={[{ color: t.text }]}
+        <AppTextInput
+          style={styles.input}
           onChangeText={onChangeText}
           value={value}
           placeholder="Search"
@@ -46,8 +46,15 @@ const styles = StyleSheet.create({
     borderWidth: 2,
   },
   searchBarLeft: {
+    flex: 1,
     flexDirection: "row",
     alignItems: "center",
-    gap: "5%",
+    gap: "1%",
+  },
+  input: {
+    flex: 1,
+    paddingVertical: 0,
+    includeFontPadding: false,
+    textAlignVertical: "center",
   },
 });

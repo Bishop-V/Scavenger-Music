@@ -1,14 +1,14 @@
 import { Stack } from "expo-router";
 import { useTheme } from "@/style/global";
-import { useTypography } from "@/style/typography";
+import { useFontStyles } from "@/style/text";
 export default function RootLayout() {
   const t = useTheme();
-  const typography = useTypography();
+  const fonts = useFontStyles();
   return (
     <Stack
       screenOptions={{
         headerStyle: { backgroundColor: t.bg },
-        headerTitleStyle: typography.title,
+        headerTitleStyle: fonts.title,
         headerTintColor: t.text,
         headerShadowVisible: false,
         contentStyle: { backgroundColor: t.bg },

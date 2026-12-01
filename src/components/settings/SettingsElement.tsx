@@ -1,7 +1,7 @@
 import { ComponentProps } from "react";
 import { View, StyleSheet, Pressable } from "react-native";
 import { useTheme } from "@/style/global";
-import { AppText } from "@/style/typography";
+import { AppText } from "@/style/text";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 type Props = {
@@ -22,7 +22,7 @@ export default function SettingsElement({
     <Pressable onPress={onPress} style={styles.row}>
       <MaterialCommunityIcons name={icon} size={40} color={t.text} />
       <View style={styles.labels}>
-        <AppText variant="title" style={[styles.title, { color: t.text }]}>
+        <AppText title style={styles.title}>
           {title}
         </AppText>
         <AppText style={[styles.description, { color: t.mutedText }]}>

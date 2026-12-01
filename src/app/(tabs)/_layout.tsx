@@ -1,42 +1,74 @@
-import { LibraryHeaderRight } from "@/components/header/LibraryHeader";
-import global, { palette, useColorMode } from "@/styles/global";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { View, StyleSheet } from "react-native";
 import { Tabs } from "expo-router";
-import { StyleSheet, View } from "react-native";
+import { BottomTabBar } from "expo-router/js-tabs";
 
+import global, { useTheme } from "@/style/global";
+import { useTypography } from "@/style/typography";
+import { HomeHeaderRight } from "@/components/header/HomeHeader";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import PlayerPopup from "@/components/PlayerPopup/PlayerPopup";
 export default function TabLayout() {
-  const c = useColorMode();
+  const t = useTheme();
+  const typography = useTypography();
+  const focusHighlight = { backgroundColor: t.primarySubtle };
   return (
     <Tabs
+      tabBar={(props) => (
+        <View>
+          <PlayerPopup />
+          <BottomTabBar {...props} />
+        </View>
+      )}
       screenOptions={{
-        tabBarActiveTintColor: palette.select,
-
-        tabBarInactiveTintColor: c.sym,
+        tabBarActiveTintColor: t.primary,
+        tabBarInactiveTintColor: t.mutedText,
+        tabBarLabelStyle: typography.body,
         headerStatusBarHeight: 20,
         headerShadowVisible: false,
         tabBarStyle: {
-          backgroundColor: c.bg,
+          backgroundColor: t.bg,
+          borderTopColor: t.cardBorder,
           borderTopWidth: 0.2,
           justifyContent: "center",
           height: 75,
         },
-        headerStyle: { backgroundColor: c.bg },
-        sceneStyle: { paddingHorizontal: 16, backgroundColor: c.bg },
+        headerStyle: { backgroundColor: t.bg },
+        sceneStyle: { paddingHorizontal: 16, backgroundColor: t.bg },
         headerTitleStyle: {
-          color: c.sym,
+          ...typography.title,
+          color: t.text,
         },
       }}
     >
       <Tabs.Screen
-        name="Index"
+        name="index"
+        options={{
+          title: "Home",
+          // headerTitle: () => <HomeHeaderTitle />,
+          //
+          headerRight: () => <HomeHeaderRight />,
+
+          tabBarIcon: ({ color, focused }) => (
+            <View style={[styles.focusPill, focused && focusHighlight]}>
+              <MaterialCommunityIcons
+                name={"home"}
+                style={global.icon}
+                color={color}
+              />
+            </View>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="library"
         options={{
           title: "Library",
           // headerTitle: () => <HomeHeaderTitle />,
           //
-          headerRight: () => <LibraryHeaderRight />,
+          //headerRight: () => <LibraryHeaderRight />,
 
           tabBarIcon: ({ color, focused }) => (
-            <View style={[styles.focusPill, focused && styles.focusHighlight]}>
+            <View style={[styles.focusPill, focused && focusHighlight]}>
               <MaterialCommunityIcons
                 name={"minidisc"}
                 style={global.icon}
@@ -48,26 +80,12 @@ export default function TabLayout() {
       />
 
       <Tabs.Screen
-        name="Search"
+        name="search"
         options={{
           title: "Search",
+          headerTitle: "",
           tabBarIcon: ({ color, focused }) => (
-            <View style={[styles.focusPill, focused && styles.focusHighlight]}>
-              <MaterialCommunityIcons
-                name={"magnify"}
-                style={global.icon}
-                color={color}
-              />
-            </View>
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="play"
-        options={{
-          title: "play",
-          tabBarIcon: ({ color, focused }) => (
-            <View style={[styles.focusPill, focused && styles.focusHighlight]}>
+            <View style={[styles.focusPill, focused && focusHighlight]}>
               <MaterialCommunityIcons
                 name={"magnify"}
                 style={global.icon}
@@ -82,9 +100,6 @@ export default function TabLayout() {
 }
 
 const styles = StyleSheet.create({
-  focusHighlight: {
-    backgroundColor: palette.selectBG,
-  },
   focusPill: {
     width: 60,
     height: 30,

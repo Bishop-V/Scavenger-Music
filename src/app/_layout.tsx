@@ -1,21 +1,37 @@
+import { useEffect } from "react";
 import { Stack } from "expo-router";
-import { useColorMode } from "@/styles/global";
+import { useTheme, loadTheme } from "@/style/global";
+import { TypographyProvider, useTypography } from "@/style/typography";
+
 export default function RootLayout() {
-  const c = useColorMode();
+  return (
+    <TypographyProvider>
+      <RootNavigator />
+    </TypographyProvider>
+  );
+}
+
+function RootNavigator() {
+  const t = useTheme();
+  const typography = useTypography();
+  useEffect(() => {
+    loadTheme();
+  }, []);
   return (
     <Stack
       screenOptions={{
-        headerStyle: { backgroundColor: c.bg },
-        headerTintColor: c.sym,
+        headerStyle: { backgroundColor: t.bg },
+        headerTitleStyle: typography.title,
+        headerTintColor: t.text,
         headerShadowVisible: false,
-        contentStyle: { backgroundColor: c.bg },
+        contentStyle: { backgroundColor: t.bg },
       }}
     >
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen
-        name="Settings"
+        name="settings"
         options={{
-          title: "Settings",
+          headerShown: false,
         }}
       />
     </Stack>

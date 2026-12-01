@@ -1,33 +1,48 @@
-import { StyleSheet, useColorScheme } from "react-native";
+import { StyleSheet } from "react-native";
 import { useSyncExternalStore } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-export const palette = {
-  select: "#6699FF",
-  selectBG: "#6699FF20",
-  accent: "#A2A9B1",
-};
-
-//Variants
 export const colors = {
-  default: {
+  crow: {
     bg: "#000",
     text: "#fff",
-    primary: "#a29bfe",
+    mutedText: "#A2A9B1",
+    primary: "#A29BFE",
+    primarySubtle: "#A29BFE26",
     card: "#27292D",
     cardBorder: "#2D2F33",
   },
   magpie: {
-    bg: "#fff",
-    text: "#fff",
-    primary: "#a29bfe",
-    card: "#27292D",
-    cardBorder: "#2D2F33",
+    bg: "#000",
+    text: "#F6F8FB",
+    mutedText: "#A8BBC9",
+    primary: "#69D2CF",
+    primarySubtle: "#69D2CF26",
+    card: "#151C26",
+    cardBorder: "#344650",
+  },
+  jackal: {
+    bg: "#F5EDDF",
+    text: "#2B2118",
+    mutedText: "#645341",
+    primary: "#795008",
+    primarySubtle: "#7950081A",
+    card: "#E9DCC7",
+    cardBorder: "#CBB598",
+  },
+  fox: {
+    bg: "#21130F",
+    text: "#FFF0DC",
+    mutedText: "#C9AC9A",
+    primary: "#FF9D61",
+    primarySubtle: "#FF9D6126",
+    card: "#372119",
+    cardBorder: "#684030",
   },
 };
 
-//Default theme
-let theme = colors.default;
+let theme = colors.crow;
+let hasSelectedTheme = false;
 
 const listeners = new Set<() => void>();
 
@@ -38,9 +53,11 @@ export const useTheme = () =>
       return () => listeners.delete(cb);
     },
     () => theme,
+    () => colors.crow,
   );
 
 export const setTheme = (name: keyof typeof colors) => {
+  hasSelectedTheme = true;
   theme = colors[name];
   listeners.forEach((l) => l());
   AsyncStorage.setItem("theme", name);
@@ -48,10 +65,10 @@ export const setTheme = (name: keyof typeof colors) => {
 
 export const loadTheme = async () => {
   const saved = await AsyncStorage.getItem("theme");
+  const name = saved === "default" ? "crow" : saved;
 
-  //make sure it exists
-  if (saved && saved in colors) {
-    theme = colors[saved as keyof typeof colors];
+  if (!hasSelectedTheme && name && Object.hasOwn(colors, name)) {
+    theme = colors[name as keyof typeof colors];
     listeners.forEach((l) => l());
   }
 };

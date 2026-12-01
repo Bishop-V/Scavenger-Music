@@ -1,8 +1,6 @@
-//Skeleton for settings options.
 import { ComponentProps } from "react";
 import { Text, View, StyleSheet, Pressable } from "react-native";
-import { MaterialIcons } from "@expo/vector-icons";
-import global, { useTheme } from "@/style/global";
+import { useTheme } from "@/style/global";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 type Props = {
@@ -20,24 +18,35 @@ export default function SettingsElement({
 }: Props) {
   const t = useTheme();
   return (
-    <Pressable onPress={onPress} style={[styles.SettingsWrap]}>
-      <MaterialCommunityIcons
-        style={[global.iconHuge, { color: t.text }]}
-        name={icon}
-      />
-      <View>
-        <Text style={[{ color: t.text }]}>{title}</Text>
-        <Text style={[{ color: t.text }]}>{description}</Text>
+    <Pressable onPress={onPress} style={styles.row}>
+      <MaterialCommunityIcons name={icon} size={40} color={t.text} />
+      <View style={styles.labels}>
+        <Text style={[styles.title, { color: t.text }]}>{title}</Text>
+        <Text style={[styles.description, { color: t.mutedText }]}>
+          {description}
+        </Text>
       </View>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  SettingsWrap: {
-    padding: "2%",
-    minHeight: "5%",
+  row: {
+    minHeight: 76,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
     flexDirection: "row",
     alignItems: "center",
+    gap: 16,
+  },
+  labels: {
+    flex: 1,
+    gap: 3,
+  },
+  title: {
+    fontSize: 20,
+  },
+  description: {
+    fontSize: 16,
   },
 });

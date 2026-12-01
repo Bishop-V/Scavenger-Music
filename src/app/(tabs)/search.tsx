@@ -1,12 +1,14 @@
-import { Text, View, StyleSheet, ScrollView, Pressable } from "react-native";
-import global, { useTheme } from "@/style/global";
 import SearchBar from "@/components/SearchBar";
+import { useTheme } from "@/style/global";
+import { useState } from "react";
+import { ScrollView, StyleSheet, View } from "react-native";
 export default function Search() {
   const t = useTheme();
+  const [search, setSearch] = useState("");
   return (
     <ScrollView style={[{ backgroundColor: t.bg }]}>
       <View>
-        <SearchBar />
+        <SearchBar value={search} onChangeText={setSearch} />
       </View>
     </ScrollView>
   );

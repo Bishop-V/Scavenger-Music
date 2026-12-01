@@ -1,10 +1,15 @@
 //Skeleton for settings options.
-import { ComponentProps } from "react";
-import { Text, View, StyleSheet, Pressable } from "react-native";
 import global, { useTheme } from "@/style/global";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { StyleSheet, TextInput, View } from "react-native";
 
-export default function SearchBar() {
+export default function SearchBar({
+  value,
+  onChangeText,
+}: {
+  value: string;
+  onChangeText: (text: string) => void;
+}) {
   const t = useTheme();
   return (
     <View
@@ -18,7 +23,12 @@ export default function SearchBar() {
           name="magnify"
           style={[global.icon, { color: t.text }]}
         ></MaterialCommunityIcons>
-        <Text style={[{ color: t.text }]}>Search</Text>
+        <TextInput
+          style={[{ color: t.text }]}
+          onChangeText={onChangeText}
+          value={value}
+          placeholder="Search"
+        />
       </View>
     </View>
   );

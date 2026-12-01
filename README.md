@@ -20,7 +20,12 @@ to "scavenge" music for use in the app.
 
 From the project folder run:
 
-`npm ci` `npm start`
+`npm ci`
+
+
+
+
+`npm start`
 
 Once started, press "a" to open in a running Android emulator, or scan the QR
 code in Expo Go.

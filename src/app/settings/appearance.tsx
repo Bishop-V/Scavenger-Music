@@ -1,5 +1,6 @@
-import { Text, View, StyleSheet, ScrollView } from "react-native";
+import { View, StyleSheet, ScrollView } from "react-native";
 import global, { useTheme, colors } from "@/style/global";
+import { AppText } from "@/style/typography";
 import { ThemeOption } from "@/components/settings/ThemeOption";
 
 export default function Appearance() {
@@ -10,7 +11,9 @@ export default function Appearance() {
       style={{ backgroundColor: t.bg }}
       contentContainerStyle={styles.content}
     >
-      <Text style={[{ color: t.text }, global.header1]}>Color themes</Text>
+      <AppText variant="title" style={[{ color: t.text }, global.header1]}>
+        Color themes
+      </AppText>
 
       <View style={styles.themeSelect}>
         {Object.keys(colors).map((name) => (

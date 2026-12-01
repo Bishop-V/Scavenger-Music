@@ -3,11 +3,13 @@ import { Tabs } from "expo-router";
 import { BottomTabBar } from "expo-router/js-tabs";
 
 import global, { useTheme } from "@/style/global";
+import { useTypography } from "@/style/typography";
 import { HomeHeaderRight } from "@/components/header/HomeHeader";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import PlayerPopup from "@/components/PlayerPopup/PlayerPopup";
 export default function TabLayout() {
   const t = useTheme();
+  const typography = useTypography();
   const focusHighlight = { backgroundColor: t.primarySubtle };
   return (
     <Tabs
@@ -20,6 +22,7 @@ export default function TabLayout() {
       screenOptions={{
         tabBarActiveTintColor: t.primary,
         tabBarInactiveTintColor: t.mutedText,
+        tabBarLabelStyle: typography.body,
         headerStatusBarHeight: 20,
         headerShadowVisible: false,
         tabBarStyle: {
@@ -32,6 +35,7 @@ export default function TabLayout() {
         headerStyle: { backgroundColor: t.bg },
         sceneStyle: { paddingHorizontal: 16, backgroundColor: t.bg },
         headerTitleStyle: {
+          ...typography.title,
           color: t.text,
         },
       }}

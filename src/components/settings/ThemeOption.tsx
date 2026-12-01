@@ -1,5 +1,6 @@
-import { Text, View, StyleSheet, Pressable } from "react-native";
+import { View, StyleSheet, Pressable } from "react-native";
 import { useTheme, setTheme, colors } from "@/style/global";
+import { AppText } from "@/style/typography";
 
 const swatches = ["bg", "primary", "text", "card", "cardBorder"] as const;
 
@@ -11,7 +12,9 @@ export const ThemeOption = ({ name }: { name: keyof typeof colors }) => {
       onPress={() => setTheme(name)}
       style={[{ backgroundColor: t.card }, styles.main]}
     >
-      <Text style={[{ color: t.text }, styles.title]}>{name}</Text>
+      <AppText variant="title" style={[{ color: t.text }, styles.title]}>
+        {name}
+      </AppText>
 
       <View style={styles.colorPalette}>
         {swatches.map((swatch) => (

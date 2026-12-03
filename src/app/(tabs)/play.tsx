@@ -1,22 +1,30 @@
 import { useTheme } from "@/style/global";
 import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
+import { File, Paths } from "expo-file-system";
 import { useLocalSearchParams } from "expo-router";
 import { Button, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 // TODO: use async stroage to make playlists
-const audiopath = require("../../../assets/music/Cotards-Solution.mp3");
 export default function play() {
-  const { SongURL } = useLocalSearchParams<{ SongURL?: string }>();
-  // const audiopath = require("../../../assets/music/Cotards-Solution.mp3");
-  const audiopath = SongURL;
-  const player = useAudioPlayer(audiopath);
-  const status = useAudioPlayerStatus(player);
   const c = useTheme();
 
-  if (Math.trunc(status.currentTime) == Math.trunc(5)) {
-    player.seekTo(80);
-  }
+  // takes the song path then caches the song data to be played
+  const { SongURL } = useLocalSearchParams<{ SongURL?: string }>();
+  // fixes the file path
+  const fileName = SongURL
+    ? decodeURIComponent(SongURL).split("/").pop() || "temp.mp3"
+    : "temp.mp3";
+  // caches the song file
+  const cachesong = fileName ? new File(Paths.cache, fileName) : null;
+  const player = useAudioPlayer(cachesong?.uri ?? null);
+  const status = useAudioPlayerStatus(player);
+
+  // test for auto time skip
+  // if (Math.trunc(status.currentTime) == Math.trunc(5)) {
+  //   player.seekTo(80);
+  // }
+
   return (
     <SafeAreaView style={[{ backgroundColor: c.bg }]}>
       <Button title="play" onPress={() => player.play()} />

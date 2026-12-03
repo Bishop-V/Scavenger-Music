@@ -5,4 +5,5 @@ export type Song = {
   artist: string;
   album: string;
   albumArt?: string;
+  searchTranl?: string [];
 };

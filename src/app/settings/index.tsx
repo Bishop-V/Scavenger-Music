@@ -19,12 +19,17 @@ export default function Settings() {
 
   const SettingsArray: ComponentProps<typeof SettingsElement>[] = [
     {
+      onPress: () => router.navigate("/settings/library"),
+      icon: "folder-music",
+      title: "Library",
+      description: "Settings for your music library.",
+    },
+    {
       onPress: () => router.navigate("/settings/appearance"),
       icon: "palette",
       title: "Theme",
       description: "Choose the app theme.",
     },
-    { icon: "cat", title: "test", description: "test" },
   ];
 
   return (

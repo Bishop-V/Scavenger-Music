@@ -1,0 +1,56 @@
+//Rewrites the songs.json, and "All songs" playlist.
+//Passing a folder URI to scan that folder.
+//Passing nothing refreshes the saved folder.
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Directory, File, Paths } from "expo-file-system";
+import type { Song } from "@/types/Song";
+import type { Playlist } from "@/types/Playlist";
+
+export async function handleLibraryRefresh(folderUri?: string) {
+  const uri = folderUri ?? (await AsyncStorage.getItem("libraryFolder"));
+  if (!uri) return;
+
+  const folder = new Directory(uri);
+  const songs: Record<string, Song> = {};
+
+  for (const file of folder.list()) {
+    if (file instanceof File && file.extension.toLowerCase() === ".mp3") {
+      songs[file.uri] = {
+        id: file.uri,
+        sourceUri: file.uri,
+        title: file.name.replace(/\.[^.]+$/, ""),
+      };
+    }
+  }
+
+  const songsFile = new File(Paths.document, "songs.json");
+  if (!songsFile.exists) songsFile.create();
+  songsFile.write(JSON.stringify(songs));
+
+  const playlistsFile = new File(Paths.document, "playlists.json");
+
+  const allSongs: Playlist = {
+    id: "all-songs",
+    title: "All Songs",
+    songIds: Object.keys(songs),
+  };
+
+  //refreshes/makes new All Songs
+  let data = { playlists: [allSongs] };
+
+  if (playlistsFile.exists) {
+    data = JSON.parse(await playlistsFile.text());
+
+    const dataAllSongs = data.playlists.find(
+      (playlist) => playlist.id === "all-songs",
+    );
+
+    if (dataAllSongs) {
+      dataAllSongs.songIds = allSongs.songIds;
+    }
+  } else {
+    playlistsFile.create();
+  }
+
+  playlistsFile.write(JSON.stringify(data));
+}

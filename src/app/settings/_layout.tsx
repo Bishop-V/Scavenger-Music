@@ -21,6 +21,7 @@ export default function RootLayout() {
         }}
       />
       <Stack.Screen name="appearance" options={{ title: "Appearance" }} />
+      <Stack.Screen name="library" options={{ title: "Library" }} />
     </Stack>
   );
 }

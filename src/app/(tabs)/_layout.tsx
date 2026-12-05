@@ -3,9 +3,9 @@ import { Tabs } from "expo-router";
 import { StyleSheet, View } from "react-native";
 import global, { useTheme } from "@/style/global";
 import { useFontStyles } from "@/style/text";
-import { HomeHeaderRight } from "@/components/header/HomeHeader";
+import { HomeHeaderRight } from "@/components/header/HomeHeaderRight";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import PlayerPopup from "@/components/PlayerPopup/PlayerPopup";
+import PlayerPopup from "@/components/player-popup/PlayerPopup";
 export default function TabLayout() {
   const t = useTheme();
   const fonts = useFontStyles();

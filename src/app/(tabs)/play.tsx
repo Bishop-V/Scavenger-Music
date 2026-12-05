@@ -1,16 +1,23 @@
 import { useTheme } from "@/style/global";
 import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
 import { useLocalSearchParams } from "expo-router";
+import { useEffect } from "react";
 import { Button, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 // TODO: use async stroage to make playlists
-export default function play() {
+export default function Play() {
   const c = useTheme();
 
   const { SongURL } = useLocalSearchParams<{ SongURL?: string }>();
   const player = useAudioPlayer(SongURL ?? null);
   const status = useAudioPlayerStatus(player);
+
+  useEffect(() => {
+    if (SongURL && status.id === player.id && status.isLoaded) {
+      player.play();
+    }
+  }, [SongURL, player, status.id, status.isLoaded]);
 
   // test for auto time skip
   // if (Math.trunc(status.currentTime) == Math.trunc(5)) {

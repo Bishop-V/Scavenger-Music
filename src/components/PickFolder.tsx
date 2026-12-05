@@ -2,7 +2,7 @@ import { Directory, File } from "expo-file-system";
 import { useState } from "react";
 import { Button, ScrollView, StyleSheet, Text, View } from "react-native";
 
-export default function PickMp3Screen() {
+export default function PickFolder() {
   const [paths, setPaths] = useState<string[]>([]);
 
   const handlePickDic = async () => {

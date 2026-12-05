@@ -1,8 +1,7 @@
-import { Text, View, StyleSheet, ScrollView, Pressable } from "react-native";
-import global, { useTheme } from "@/style/global";
-export default function home() {
-  const t = useTheme();
-  return <ScrollView style={[{ backgroundColor: t.bg }]}></ScrollView>;
-}
+import { useTheme } from "@/style/global";
+import { ScrollView } from "react-native";
 
-const styles = StyleSheet.create({});
+export default function Home() {
+  const theme = useTheme();
+  return <ScrollView style={{ backgroundColor: theme.bg }} />;
+}

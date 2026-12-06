@@ -17,7 +17,9 @@ export default function SongTile({ song }: Props) {
   const play = () => {
     router.navigate({
       pathname: "/(tabs)/play",
-      params: { SongURL: song.sourceUri },
+      // Preserve the escapes inside Android document URIs through route decoding.
+      // This is needed due to a bug in expo router https://github.com/expo/expo/issues/48421
+      params: { SongURL: encodeURIComponent(song.sourceUri) },
     });
   };
 

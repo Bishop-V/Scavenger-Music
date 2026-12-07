@@ -4,7 +4,7 @@ import { handleLibraryRefresh } from "@/data/musicFolder";
 import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
 import { useState } from "react";
 //May want better feedback here, refresh is too fast for the animation to load
-export function LibraryHeaderRight() {
+export function LibraryHeaderRight({ onAdd }: { onAdd: () => void }) {
   const t = useTheme();
   const [isRefreshing, setIsRefreshing] = useState(false);
 
@@ -37,6 +37,7 @@ export function LibraryHeaderRight() {
 
       <Pressable>
         <MaterialCommunityIcons
+          onPress={onAdd}
           name="plus"
           style={[global.icon, { color: t.text }]}
         />

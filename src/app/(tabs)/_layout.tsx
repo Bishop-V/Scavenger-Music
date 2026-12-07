@@ -3,7 +3,7 @@ import { Tabs } from "expo-router";
 import { StyleSheet, View } from "react-native";
 import global, { useTheme } from "@/style/global";
 import { useFontStyles } from "@/style/text";
-import { HomeHeaderRight } from "@/components/header/HomeHeaderRight";
+import { LibraryHeaderRight } from "@/components/library/LibraryHeaderRight";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import PlayerPopup from "@/components/player-popup/PlayerPopup";
 export default function TabLayout() {
@@ -42,29 +42,8 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: "Home",
-          // headerTitle: () => <HomeHeaderTitle />,
-          //
-          headerRight: () => <HomeHeaderRight />,
-
-          tabBarIcon: ({ color, focused }) => (
-            <View style={[styles.focusPill, focused && focusHighlight]}>
-              <MaterialCommunityIcons
-                name={"home"}
-                style={global.icon}
-                color={color}
-              />
-            </View>
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="library"
-        options={{
           title: "Library",
-          // headerTitle: () => <HomeHeaderTitle />,
-          //
-          //headerRight: () => <LibraryHeaderRight />,
+          headerRight: () => <LibraryHeaderRight />,
 
           tabBarIcon: ({ color, focused }) => (
             <View style={[styles.focusPill, focused && focusHighlight]}>
@@ -94,6 +73,23 @@ export default function TabLayout() {
           ),
         }}
       />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: "Settings",
+          headerShown: false,
+          tabBarIcon: ({ color, focused }) => (
+            <View style={[styles.focusPill, focused && focusHighlight]}>
+              <MaterialCommunityIcons
+                name={"cog"}
+                style={global.icon}
+                color={color}
+              />
+            </View>
+          ),
+        }}
+      />
+
       <Tabs.Screen
         name="play"
         options={{

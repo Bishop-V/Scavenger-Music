@@ -43,7 +43,6 @@ export default function TabLayout() {
         name="index"
         options={{
           title: "Library",
-          headerRight: () => <LibraryHeaderRight />,
 
           tabBarIcon: ({ color, focused }) => (
             <View style={[styles.focusPill, focused && focusHighlight]}>

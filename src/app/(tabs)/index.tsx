@@ -12,6 +12,7 @@ import { useLayoutEffect } from "react";
 export default function Library() {
   const t = useTheme();
   const [playlists, setPlaylists] = useState<Playlist[]>([]);
+  const [playlistName, setPlaylistName] = useState("");
   const [newPlaylistOpen, setNewPlaylistOpen] = useState(false);
   const navigation = useNavigation();
 
@@ -48,19 +49,11 @@ export default function Library() {
         transparent={true}
         onRequestClose={() => {
           setNewPlaylistOpen(!newPlaylistOpen);
+          setPlaylistName("");
         }}
       >
         <View style={[styles.newPlaylist]}>
           <View style={[styles.newPlaylistCard, { backgroundColor: t.card }]}>
-            <Pressable
-              style={styles.newPlaylistClose}
-              onPress={() => setNewPlaylistOpen(false)}
-            >
-              <MaterialCommunityIcons
-                name="close"
-                style={[global.icon, { color: t.text }]}
-              ></MaterialCommunityIcons>
-            </Pressable>
             <AppText>New playlist name:</AppText>
             <View
               style={[
@@ -68,7 +61,30 @@ export default function Library() {
                 { backgroundColor: t.primarySubtle, borderColor: t.primary },
               ]}
             >
-              <AppTextInput style={styles.textInput}></AppTextInput>
+              <AppTextInput
+                value={playlistName}
+                onChangeText={setPlaylistName}
+                maxLength={20}
+                style={styles.textInput}
+              ></AppTextInput>
+            </View>
+            <View style={styles.newPlaylistOptions}>
+              <Pressable
+                style={styles.button}
+                onPress={() => {
+                  setNewPlaylistOpen(false);
+                  setPlaylistName("");
+                }}
+              >
+                <AppText style={{ color: t.primary }}>Cancel</AppText>
+              </Pressable>
+
+              <Pressable
+                style={styles.button}
+                onPress={() => setNewPlaylistOpen(false)}
+              >
+                <AppText style={{ color: t.primary }}>Create</AppText>
+              </Pressable>
             </View>
           </View>
         </View>
@@ -103,27 +119,31 @@ const styles = StyleSheet.create({
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-    minWidth: 220,
-    minHeight: 100,
-    padding: 40,
+    minWidth: 90,
+    minHeight: 20,
+    paddingVertical: 20,
+    paddingHorizontal: 60,
     borderRadius: 10,
-    gap: 20,
+    gap: 15,
   },
   newPlaylistEntry: {
     paddingVertical: 0,
     includeFontPadding: false,
     height: 20,
-    minWidth: 80,
+    width: 120,
     display: "flex",
     borderWidth: 2,
     borderRadius: 3,
+    justifyContent: "center",
   },
   textInput: {
-    flex: 1,
+    minHeight: 45,
+    paddingHorizontal: 8,
   },
-  newPlaylistClose: {
-    position: "absolute",
-    right: 7,
-    top: 7,
+  newPlaylistOptions: {
+    display: "flex",
+    flexDirection: "row",
+    gap: 20,
   },
+  button: {},
 });

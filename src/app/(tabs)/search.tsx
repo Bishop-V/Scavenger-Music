@@ -1,5 +1,5 @@
-import SearchBar from "@/components/SearchBar";
-import SearchRow from "@/components/SearchRow";
+import SearchBar from "@/components/search/SearchBar";
+import SearchRow from "@/components/search/SearchRow";
 import getRecents from "@/data/recents";
 import global, { useTheme } from "@/style/global";
 import { useState } from "react";

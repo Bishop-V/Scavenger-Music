@@ -1,4 +1,4 @@
-import PlayerPopup from "@/components/player-popup/PlayerPopup";
+import PlayerPopup from "@/components/player/PlayerPopup";
 import { useTheme } from "@/style/global";
 import { AppIcon } from "@/style/icon";
 import { useFontStyles } from "@/style/text";
@@ -25,7 +25,7 @@ export default function TabLayout() {
         headerStatusBarHeight: 20,
         headerShadowVisible: false,
         tabBarStyle: {
-          backgroundColor: t.bg,
+          backgroundColor: t.sectionBg,
           borderTopColor: t.cardBorder,
           borderTopWidth: 0.2,
           justifyContent: "center",
@@ -72,18 +72,6 @@ export default function TabLayout() {
           tabBarIcon: ({ color, focused }) => (
             <View style={[styles.focusPill, focused && focusHighlight]}>
               <AppIcon name="cog" color={color} />
-            </View>
-          ),
-        }}
-      />
-
-      <Tabs.Screen
-        name="play"
-        options={{
-          title: "play",
-          tabBarIcon: ({ color, focused }) => (
-            <View style={[styles.focusPill, focused && focusHighlight]}>
-              <AppIcon name="magnify" color={color} />
             </View>
           ),
         }}

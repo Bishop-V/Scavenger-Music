@@ -15,14 +15,15 @@ export default function LibraryCard({ icon, title, href }: Props) {
   return (
     <Pressable style={styles.row} onPress={() => router.navigate(href)}>
       <View style={styles.rowLeft}>
-        <MaterialCommunityIcons name={icon} size={52} color={t.text} />
+        <MaterialCommunityIcons name={icon} size={36} color={t.text} />
         <AppText title style={styles.title}>
           {title}
         </AppText>
       </View>
-      <Pressable style={styles.menu} onPress={() => {}}>
+
+      {/* <Pressable style={styles.menu} onPress={() => {}}>
         <MaterialCommunityIcons name="dots-vertical" size={20} color={t.text} />
-      </Pressable>
+      </Pressable> */}
     </Pressable>
   );
 }
@@ -31,22 +32,23 @@ const styles = StyleSheet.create({
   row: {
     minHeight: 70,
     paddingVertical: 8,
+    paddingHorizontal: 4,
     flexDirection: "row",
     alignItems: "center",
-    gap: 20,
   },
   rowLeft: {
     flex: 1,
     minWidth: 0,
     flexDirection: "row",
     alignItems: "center",
+    gap: 6,
   },
   title: {
     flex: 1,
     fontSize: 24,
   },
-  menu: {
-    alignItems: "center",
-    justifyContent: "center",
-  },
+  // menu: {
+  //   alignItems: "center",
+  //   justifyContent: "center",
+  // },
 });

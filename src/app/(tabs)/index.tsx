@@ -1,9 +1,9 @@
 import { View, StyleSheet, ScrollView, Pressable, Modal } from "react-native";
-import global, { useTheme } from "@/style/global";
+import { useTheme } from "@/style/global";
 import LibraryCard from "@/components/library/LibraryCard";
 import { useCallback, useState } from "react";
 import { useFocusEffect, useNavigation } from "expo-router";
-import getUserPlaylists from "@/data/playlists";
+import getUserPlaylists, { createPlaylist } from "@/data/playlists";
 import type { Playlist } from "@/types/Playlist";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppText, AppTextInput } from "@/style/text";
@@ -41,6 +41,18 @@ export default function Library() {
       };
     }, []),
   );
+
+  function handleNewPlaylist() {
+    const title = playlistName.trim();
+    if (!title) return;
+    try {
+      setPlaylists(createPlaylist(title));
+      setPlaylistName("");
+      setNewPlaylistOpen(false);
+    } catch (error) {
+      console.error("Could not save playlist", error);
+    }
+  }
 
   return (
     <ScrollView style={[{ backgroundColor: t.bg }]}>
@@ -81,7 +93,8 @@ export default function Library() {
 
               <Pressable
                 style={styles.button}
-                onPress={() => setNewPlaylistOpen(false)}
+                disabled={!playlistName.trim()}
+                onPress={handleNewPlaylist}
               >
                 <AppText style={{ color: t.primary }}>Create</AppText>
               </Pressable>

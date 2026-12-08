@@ -1,11 +1,10 @@
-import { BottomTabBar } from "expo-router/js-tabs";
-import { Tabs } from "expo-router";
-import { StyleSheet, View } from "react-native";
+import PlayerPopup from "@/components/player-popup/PlayerPopup";
 import global, { useTheme } from "@/style/global";
 import { useFontStyles } from "@/style/text";
-import { LibraryHeaderRight } from "@/components/library/LibraryHeaderRight";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import PlayerPopup from "@/components/player-popup/PlayerPopup";
+import { Tabs } from "expo-router";
+import { BottomTabBar } from "expo-router/js-tabs";
+import { StyleSheet, View } from "react-native";
 export default function TabLayout() {
   const t = useTheme();
   const fonts = useFontStyles();
@@ -94,7 +93,7 @@ export default function TabLayout() {
         options={{
           title: "play",
           tabBarIcon: ({ color, focused }) => (
-            <View style={[styles.focusPill, focused && styles.focusHighlight]}>
+            <View style={[styles.focusPill, focused && focusHighlight]}>
               <MaterialCommunityIcons
                 name={"magnify"}
                 style={global.icon}

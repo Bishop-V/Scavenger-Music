@@ -1,49 +1,31 @@
-import { useTheme } from "@/style/global";
+import SongArt from "@/components/song/SongArt";
+import { usePlayback } from "@/context/PlaybackContext";
 import { AppText } from "@/style/text";
 import { Song } from "@/types/Song";
 import { AppIcon } from "@/style/icon";
-import { router } from "expo-router";
-import { Image, Pressable, StyleSheet, View } from "react-native";
-
+import { Pressable, StyleSheet, View } from "react-native";
+import { useTheme } from "@/style/global";
 type Props = {
   song: Song;
 };
 
 export default function SongTile({ song }: Props) {
-  const theme = useTheme();
+  const t = useTheme();
+  const { playSongs } = usePlayback();
   const artist = song.artist ? song.artist : "N/A";
   const metadata = song.album ? `${artist} · ${song.album}` : artist;
 
-  const play = () => {
-    router.navigate({
-      pathname: "/(tabs)/play",
-      // Preserve the escapes inside Android document URIs through route decoding.
-      // This is needed due to a bug in expo router https://github.com/expo/expo/issues/48421
-      params: { SongURL: encodeURIComponent(song.sourceUri) },
-    });
-  };
+  const play = () => playSongs([song]);
 
   return (
     <View style={styles.main}>
       <Pressable style={styles.song} onPress={play}>
-        {song.albumArt ? (
-          <Image source={{ uri: song.albumArt }} style={styles.artwork} />
-        ) : (
-          <View
-            style={[
-              styles.artwork,
-              styles.placeholderIcon,
-              { backgroundColor: theme.card },
-            ]}
-          >
-            <AppIcon name="music" color={theme.mutedText} />
-          </View>
-        )}
+        <SongArt uri={song.albumArt} />
         <View style={styles.details}>
           <AppText title numberOfLines={1}>
             {song.title}
           </AppText>
-          <AppText numberOfLines={1} style={{ color: theme.mutedText }}>
+          <AppText numberOfLines={1} style={{ color: t.mutedText }}>
             {metadata}
           </AppText>
         </View>
@@ -67,15 +49,6 @@ const styles = StyleSheet.create({
     paddingLeft: 16,
     paddingRight: 12,
     paddingVertical: 8,
-  },
-  artwork: {
-    width: 50,
-    height: 50,
-    borderRadius: 6,
-  },
-  placeholderIcon: {
-    alignItems: "center",
-    justifyContent: "center",
   },
   details: {
     flex: 1,

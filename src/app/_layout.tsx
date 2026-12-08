@@ -2,11 +2,14 @@ import { useEffect } from "react";
 import { Stack } from "expo-router";
 import { useTheme, loadTheme } from "@/style/global";
 import { FontProvider, useFontStyles } from "@/style/text";
+import { PlaybackProvider } from "@/context/PlaybackContext";
 
 export default function RootLayout() {
   return (
     <FontProvider>
-      <RootNavigator />
+      <PlaybackProvider>
+        <RootNavigator />
+      </PlaybackProvider>
     </FontProvider>
   );
 }

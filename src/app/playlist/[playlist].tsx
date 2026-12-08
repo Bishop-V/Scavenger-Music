@@ -1,25 +1,27 @@
-import { useAudioPlaylist, useAudioPlaylistStatus } from "expo-audio";
 import { Stack, useLocalSearchParams, router } from "expo-router";
 import { useEffect, useState } from "react";
-import { Alert, Button, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+  Alert,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import SongTile from "@/components/playlist/SongTile";
-import PlayButton from "@/components/song-elements/PlayButton";
+import PlayButton from "@/components/player/PlayButton";
+import { usePlayback } from "@/context/PlaybackContext";
 import getUserPlaylists, { deletePlaylist } from "@/data/playlists";
 import { getSongs } from "@/data/songs";
 import { useTheme } from "@/style/global";
 import { AppIcon } from "@/style/icon";
+import PlayerPopup from "@/components/player/PlayerPopup";
 import type { Song } from "@/types/Song";
 
-function PlaylistPlayer({ songIds }: { songIds: string[] }) {
-  const playlist = useAudioPlaylist({
-    sources: songIds.map((songId) => ({ uri: songId })),
-  });
-  const status = useAudioPlaylistStatus(playlist);
+function PlaylistStatus() {
+  const { status } = usePlayback();
   return (
     <View>
-      <Text style={{ color: "white" }}>
-        Track {playlist.currentIndex + 1} of {playlist.trackCount}
-      </Text>
       <Text style={{ color: "white" }}>
         Track: {status.currentIndex + 1} / {status.trackCount}
       </Text>
@@ -29,12 +31,6 @@ function PlaylistPlayer({ songIds }: { songIds: string[] }) {
       <Text style={{ color: "white" }}>
         Playing: {status.playing ? "Yes" : "No"}
       </Text>
-      <Button title="Previous" onPress={() => playlist.previous()} />
-      <Button
-        title={playlist.playing ? "Pause" : "Play"}
-        onPress={() => (playlist.playing ? playlist.pause() : playlist.play())}
-      />
-      <Button title="Next" onPress={() => playlist.next()} />
     </View>
   );
 }
@@ -98,7 +94,7 @@ export default function PlaylistPage() {
       <ScrollView>
         <View style={[styles.controls, { backgroundColor: t.sectionBg }]}>
           <View style={styles.controlsLeft}>
-            <PlayButton size={27} />
+            <PlayButton size={27} songs={songs} />
           </View>
           {canEdit && (
             <View style={styles.controlsRight}>
@@ -117,7 +113,8 @@ export default function PlaylistPage() {
           ))}
         </View>
       </ScrollView>
-      <PlaylistPlayer songIds={songs.map((song) => song.id)} />
+      <PlaylistStatus />
+      <PlayerPopup />
     </View>
   );
 }

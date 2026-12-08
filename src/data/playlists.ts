@@ -1,7 +1,8 @@
 import { File, Paths } from "expo-file-system";
 import type { Playlist } from "@/types/Playlist";
-
+import type { Song } from "@/types/Song";
 import { randomUUID } from "expo-crypto";
+import { getSongs } from "./songs";
 const file = new File(Paths.document, "playlists.json");
 
 export default async function getUserPlaylists(): Promise<Playlist[]> {
@@ -38,4 +39,12 @@ export async function deletePlaylist(
   file.write(JSON.stringify(data));
 
   return data.playlists;
+}
+
+export async function getPlaylistSongs(playlist: Playlist): Promise<Song[]> {
+  const songsById = await getSongs();
+
+  return playlist.songIds
+    .map((id) => songsById[id])
+    .filter((song) => song !== undefined);
 }

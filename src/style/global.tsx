@@ -5,6 +5,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 export const colors = {
   crow: {
     bg: "#000",
+    sectionBg: "#18191C",
     text: "#fff",
     mutedText: "#A2A9B1",
     primary: "#A29BFE",
@@ -14,6 +15,7 @@ export const colors = {
   },
   magpie: {
     bg: "#000",
+    sectionBg: "#10161E",
     text: "#F6F8FB",
     mutedText: "#A8BBC9",
     primary: "#69D2CF",
@@ -23,6 +25,7 @@ export const colors = {
   },
   jackal: {
     bg: "#F5EDDF",
+    sectionBg: "#EDE2CF",
     text: "#2B2118",
     mutedText: "#645341",
     primary: "#795008",
@@ -32,6 +35,7 @@ export const colors = {
   },
   fox: {
     bg: "#21130F",
+    sectionBg: "#2F1C15",
     text: "#FFF0DC",
     mutedText: "#C9AC9A",
     primary: "#FF9D61",

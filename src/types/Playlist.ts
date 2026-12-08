@@ -1,7 +1,7 @@
-//import { MaterialCommunityIcons } from "@expo/vector-icons";
+import type { Song } from "@/types/Song";
 
 export type Playlist = {
   id: string;
   title: string;
-  songIds: string[];
+  songIds: Song["id"][];
 };

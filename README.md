@@ -47,7 +47,3 @@ by Alistair McCready. © 2023 The Special Gothic Project Authors.
 [Material Design Icons](https://pictogrammers.com/library/mdi/)
 by Pictogrammers.
 [Apache License 2.0](https://pictogrammers.com/docs/general/license/)
-
-[Material Icons](https://developers.google.com/fonts/docs/material_icons)
-by Google.
-[Apache License 2.0](https://developers.google.com/fonts/docs/material_icons#licensing)

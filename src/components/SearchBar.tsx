@@ -1,6 +1,6 @@
 //Skeleton for settings options.
-import global, { useTheme } from "@/style/global";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { useTheme } from "@/style/global";
+import { AppIcon } from "@/style/icon";
 import { StyleSheet, View } from "react-native";
 import { AppTextInput } from "@/style/text";
 export default function SearchBar({
@@ -19,10 +19,7 @@ export default function SearchBar({
       ]}
     >
       <View style={[styles.searchBarLeft]}>
-        <MaterialCommunityIcons
-          name="magnify"
-          style={[global.icon, { color: t.text }]}
-        ></MaterialCommunityIcons>
+        <AppIcon name="magnify" />
         <AppTextInput
           style={styles.input}
           onChangeText={onChangeText}

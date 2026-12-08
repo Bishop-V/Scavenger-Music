@@ -1,11 +1,10 @@
-import { View, StyleSheet, ScrollView, Pressable, Modal } from "react-native";
+import { Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useTheme } from "@/style/global";
 import LibraryCard from "@/components/library/LibraryCard";
 import { useCallback, useState } from "react";
 import { useFocusEffect, useNavigation } from "expo-router";
 import getUserPlaylists, { createPlaylist } from "@/data/playlists";
 import type { Playlist } from "@/types/Playlist";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppText, AppTextInput } from "@/style/text";
 import { LibraryHeaderRight } from "@/components/library/LibraryHeaderRight";
 import { useLayoutEffect } from "react";
@@ -58,28 +57,33 @@ export default function Library() {
     <ScrollView style={[{ backgroundColor: t.bg }]}>
       <Modal
         visible={newPlaylistOpen}
-        transparent={true}
+        transparent
         onRequestClose={() => {
-          setNewPlaylistOpen(!newPlaylistOpen);
+          setNewPlaylistOpen(false);
           setPlaylistName("");
         }}
       >
-        <View style={[styles.newPlaylist]}>
-          <View style={[styles.newPlaylistCard, { backgroundColor: t.card }]}>
-            <AppText>New playlist name:</AppText>
-            <View
+        <View style={styles.newPlaylist}>
+          <View
+            style={[
+              styles.newPlaylistCard,
+              { backgroundColor: t.card, borderColor: t.cardBorder },
+            ]}
+          >
+            <AppText title style={styles.modalTitle}>
+              New playlist name:
+            </AppText>
+
+            <AppTextInput
+              value={playlistName}
+              onChangeText={setPlaylistName}
+              maxLength={20}
               style={[
-                styles.newPlaylistEntry,
-                { backgroundColor: t.primarySubtle, borderColor: t.primary },
+                styles.textInput,
+                { backgroundColor: t.bg, borderColor: t.cardBorder },
               ]}
-            >
-              <AppTextInput
-                value={playlistName}
-                onChangeText={setPlaylistName}
-                maxLength={20}
-                style={styles.textInput}
-              ></AppTextInput>
-            </View>
+            />
+
             <View style={styles.newPlaylistOptions}>
               <Pressable
                 style={styles.button}
@@ -88,7 +92,7 @@ export default function Library() {
                   setPlaylistName("");
                 }}
               >
-                <AppText style={{ color: t.primary }}>Cancel</AppText>
+                <AppText style={styles.buttonLabel}>Cancel</AppText>
               </Pressable>
 
               <Pressable
@@ -96,7 +100,12 @@ export default function Library() {
                 disabled={!playlistName.trim()}
                 onPress={handleNewPlaylist}
               >
-                <AppText style={{ color: t.primary }}>Create</AppText>
+                <AppText
+                  title
+                  style={[styles.buttonLabel, { color: t.primary }]}
+                >
+                  Create
+                </AppText>
               </Pressable>
             </View>
           </View>
@@ -123,40 +132,45 @@ export default function Library() {
 
 const styles = StyleSheet.create({
   newPlaylist: {
-    display: "flex",
+    flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    flex: 1,
+    padding: 24,
+    backgroundColor: "rgba(0, 0, 0, 0.28)",
   },
   newPlaylistCard: {
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    minWidth: 90,
-    minHeight: 20,
-    paddingVertical: 20,
-    paddingHorizontal: 60,
-    borderRadius: 10,
-    gap: 15,
+    width: "100%",
+    maxWidth: 276,
+    padding: 16,
+    borderWidth: 1,
+    borderRadius: 14,
+    gap: 12,
   },
-  newPlaylistEntry: {
-    paddingVertical: 0,
-    includeFontPadding: false,
-    height: 20,
-    width: 120,
-    display: "flex",
-    borderWidth: 2,
-    borderRadius: 3,
-    justifyContent: "center",
+  modalTitle: {
+    fontSize: 19,
   },
   textInput: {
-    minHeight: 45,
-    paddingHorizontal: 8,
+    minHeight: 44,
+    borderWidth: 1,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    fontSize: 15,
   },
   newPlaylistOptions: {
-    display: "flex",
     flexDirection: "row",
-    gap: 20,
+    justifyContent: "flex-end",
+    gap: 6,
   },
-  button: {},
+  button: {
+    minWidth: 68,
+    minHeight: 44,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 10,
+    borderRadius: 8,
+  },
+  buttonLabel: {
+    fontSize: 14,
+  },
 });

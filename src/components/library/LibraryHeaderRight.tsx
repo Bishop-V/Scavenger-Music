@@ -1,5 +1,5 @@
-import global, { useTheme } from "@/style/global";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { useTheme } from "@/style/global";
+import { AppIcon } from "@/style/icon";
 import { handleLibraryRefresh } from "@/data/musicFolder";
 import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
 import { useState } from "react";
@@ -28,19 +28,12 @@ export function LibraryHeaderRight({ onAdd }: { onAdd: () => void }) {
         {isRefreshing ? (
           <ActivityIndicator size="small" color={t.primary} />
         ) : (
-          <MaterialCommunityIcons
-            name="refresh"
-            style={[global.icon, { color: t.text }]}
-          />
+          <AppIcon name="refresh" />
         )}
       </Pressable>
 
       <Pressable>
-        <MaterialCommunityIcons
-          onPress={onAdd}
-          name="plus"
-          style={[global.icon, { color: t.text }]}
-        />
+        <AppIcon onPress={onAdd} name="plus" />
       </Pressable>
     </View>
   );

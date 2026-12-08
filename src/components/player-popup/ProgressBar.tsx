@@ -1,6 +1,5 @@
 import { Text, View, StyleSheet, Pressable } from "react-native";
 import global, { useTheme } from "@/style/global";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 export default function ProgressBar() {
   const t = useTheme();

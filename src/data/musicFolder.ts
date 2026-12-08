@@ -39,7 +39,7 @@ export async function handleLibraryRefresh(folderUri?: string) {
   let data = { playlists: [allSongs] };
 
   if (playlistsFile.exists) {
-    data = JSON.parse(await playlistsFile.text());
+    data = JSON.parse(playlistsFile.textSync());
 
     const dataAllSongs = data.playlists.find(
       (playlist) => playlist.id === "all-songs",
@@ -47,6 +47,8 @@ export async function handleLibraryRefresh(folderUri?: string) {
 
     if (dataAllSongs) {
       dataAllSongs.songIds = allSongs.songIds;
+    } else {
+      data.playlists.unshift(allSongs);
     }
   } else {
     playlistsFile.create();

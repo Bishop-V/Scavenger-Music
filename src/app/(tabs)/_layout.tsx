@@ -1,10 +1,11 @@
 import PlayerPopup from "@/components/player-popup/PlayerPopup";
-import global, { useTheme } from "@/style/global";
+import { useTheme } from "@/style/global";
+import { AppIcon } from "@/style/icon";
 import { useFontStyles } from "@/style/text";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import { BottomTabBar } from "expo-router/js-tabs";
 import { StyleSheet, View } from "react-native";
+
 export default function TabLayout() {
   const t = useTheme();
   const fonts = useFontStyles();
@@ -45,11 +46,7 @@ export default function TabLayout() {
 
           tabBarIcon: ({ color, focused }) => (
             <View style={[styles.focusPill, focused && focusHighlight]}>
-              <MaterialCommunityIcons
-                name={"minidisc"}
-                style={global.icon}
-                color={color}
-              />
+              <AppIcon name="minidisc" color={color} />
             </View>
           ),
         }}
@@ -62,11 +59,7 @@ export default function TabLayout() {
           headerTitle: "",
           tabBarIcon: ({ color, focused }) => (
             <View style={[styles.focusPill, focused && focusHighlight]}>
-              <MaterialCommunityIcons
-                name={"magnify"}
-                style={global.icon}
-                color={color}
-              />
+              <AppIcon name="magnify" color={color} />
             </View>
           ),
         }}
@@ -78,11 +71,7 @@ export default function TabLayout() {
           headerShown: false,
           tabBarIcon: ({ color, focused }) => (
             <View style={[styles.focusPill, focused && focusHighlight]}>
-              <MaterialCommunityIcons
-                name={"cog"}
-                style={global.icon}
-                color={color}
-              />
+              <AppIcon name="cog" color={color} />
             </View>
           ),
         }}
@@ -94,11 +83,7 @@ export default function TabLayout() {
           title: "play",
           tabBarIcon: ({ color, focused }) => (
             <View style={[styles.focusPill, focused && focusHighlight]}>
-              <MaterialCommunityIcons
-                name={"magnify"}
-                style={global.icon}
-                color={color}
-              />
+              <AppIcon name="magnify" color={color} />
             </View>
           ),
         }}

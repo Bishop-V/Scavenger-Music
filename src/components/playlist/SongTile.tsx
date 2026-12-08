@@ -1,7 +1,7 @@
 import { useTheme } from "@/style/global";
 import { AppText } from "@/style/text";
 import { Song } from "@/types/Song";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { AppIcon } from "@/style/icon";
 import { router } from "expo-router";
 import { Image, Pressable, StyleSheet, View } from "react-native";
 
@@ -36,11 +36,7 @@ export default function SongTile({ song }: Props) {
               { backgroundColor: theme.card },
             ]}
           >
-            <MaterialCommunityIcons
-              name="music"
-              size={20}
-              color={theme.mutedText}
-            />
+            <AppIcon name="music" color={theme.mutedText} />
           </View>
         )}
         <View style={styles.details}>
@@ -53,11 +49,7 @@ export default function SongTile({ song }: Props) {
         </View>
       </Pressable>
       <Pressable onPress={() => {}} style={styles.menu}>
-        <MaterialCommunityIcons
-          name="dots-vertical"
-          size={20}
-          color={theme.text}
-        />
+        <AppIcon name="dots-vertical" />
       </Pressable>
     </View>
   );

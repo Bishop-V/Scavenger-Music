@@ -1,8 +1,7 @@
 import { ComponentProps } from "react";
 import { Text, View, StyleSheet, Pressable } from "react-native";
 import global, { useTheme } from "@/style/global";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
-import PlayButton from "./PlayButton";
+import PlayButton from "@/components/song-elements/PlayButton";
 import SongArt from "./SongArt";
 import SongInfo from "./SongInfo";
 import ProgressBar from "./ProgressBar";

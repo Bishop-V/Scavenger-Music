@@ -23,3 +23,19 @@ export function createPlaylist(title: string): Playlist[] {
   file.write(JSON.stringify(data));
   return data.playlists;
 }
+
+//Returns the updated playlist if successful, returns null if it does not exist.
+export async function deletePlaylist(
+  id: Playlist["id"],
+): Promise<Playlist[] | null> {
+  const data: { playlists: Playlist[] } = JSON.parse(await file.text());
+
+  const index = data.playlists.findIndex((playlist) => playlist.id === id);
+
+  if (index === -1) return null;
+
+  data.playlists.splice(index, 1);
+  file.write(JSON.stringify(data));
+
+  return data.playlists;
+}

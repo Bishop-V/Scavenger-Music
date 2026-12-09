@@ -35,10 +35,7 @@ export default function ProgressBar() {
 
 const styles = StyleSheet.create({
   main: {
-    height: "5%",
-    width: "auto",
-    borderRadius: 99,
-    flex: 1,
+    width: "100%",
   },
   progbar: {
     width: "100%",

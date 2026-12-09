@@ -7,6 +7,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import NextButton from "./NextButton";
 import PlayButton from "./PlayButton";
 import PreviousButton from "./PreviousButton";
+import ProgressBar from "./ProgressBar";
 //import ProgressBar from "./ProgressBar";
 export default function PlayerPopup() {
   function maxTitleLength(title: String) {
@@ -48,7 +49,9 @@ export default function PlayerPopup() {
           <NextButton />
         </View>
       </View>
-      {/* <ProgressBar /> */}
+      <View style={[{ width: "100%", paddingBottom: 8 }]}>
+        <ProgressBar />
+      </View>
     </Pressable>
   );
 }

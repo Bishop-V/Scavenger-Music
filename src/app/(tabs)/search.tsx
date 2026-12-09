@@ -1,5 +1,6 @@
 import SearchBar from "@/components/search/SearchBar";
 import SongTile from "@/components/song/SongTile";
+import { usePlayback } from "@/context/PlaybackContext";
 import { getSongs } from "@/data/songs";
 import { useTheme } from "@/style/global";
 import { AppText } from "@/style/text";
@@ -12,6 +13,7 @@ export default function Search() {
   const t = useTheme();
   const [search, setSearch] = useState("");
   const [songs, setSongs] = useState<Song[]>([]);
+  const { recentlyPlayed } = usePlayback();
 
   useFocusEffect(
     useCallback(() => {
@@ -35,15 +37,24 @@ export default function Search() {
     return text.includes(input);
   });
 
+  const recentlyPlayedSongs = recentlyPlayed
+    .map((id) => songs.find((song) => song.id === id))
+    .filter((song): song is Song => song !== undefined);
+
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <SearchBar value={search} onChangeText={setSearch} />
 
       <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps="handled">
         {search === "" ? (
-          <AppText style={{ color: t.mutedText, marginTop: 24 }}>
-            Recently Played
-          </AppText>
+          <>
+            <AppText style={{ color: t.mutedText, marginTop: 24 }}>
+              Recently Played
+            </AppText>
+            {recentlyPlayedSongs.map((song) => (
+              <SongTile key={song.id} song={song} />
+            ))}
+          </>
         ) : (
           searchResults.map((song) => <SongTile key={song.id} song={song} />)
         )}

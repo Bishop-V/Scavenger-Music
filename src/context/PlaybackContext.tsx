@@ -22,6 +22,7 @@ type Playback = {
   togglePlay: () => void;
   previousTrack: () => void;
   nextTrack: () => void;
+  seekTo: (seconds: number) => void;
   recentlyPlayed: string[];
 };
 

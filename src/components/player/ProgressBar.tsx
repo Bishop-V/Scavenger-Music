@@ -7,8 +7,7 @@ import { StyleSheet, View } from "react-native";
 export default function ProgressBar() {
   const t = useTheme();
   const { status, currentSong, seekTo } = usePlayback();
-  const progress =
-    status.duration > 0 ? status.currentTime / status.duration : 0;
+  const progress = status.currentTime;
 
   return (
     <View style={[styles.main]}>

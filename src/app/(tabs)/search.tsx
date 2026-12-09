@@ -1,30 +1,38 @@
 import SearchBar from "@/components/search/SearchBar";
-import SearchRow from "@/components/search/SearchRow";
-import getRecents from "@/data/recents";
-import global, { useTheme } from "@/style/global";
-import { useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import SongTile from "@/components/song/SongTile";
+import { getSongs } from "@/data/songs";
+import { useTheme } from "@/style/global";
+import { AppText } from "@/style/text";
+import { Song } from "@/types/Song";
+import { useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
+import { ScrollView, View } from "react-native";
 
 export default function Search() {
   const t = useTheme();
   const [search, setSearch] = useState("");
+  const [songs, setSongs] = useState<Song[]>([]);
+
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      getSongs()
+        .then((songsById) => {
+          if (active) setSongs(Object.values(songsById));
+        })
+        .catch(console.error);
+
+      return () => {
+        active = false;
+      };
+    }, []),
+  );
 
   const input = search.toLowerCase();
 
-  const searchResults = getRecents().filter((item) => {
-    if (item.type === "song") {
-      const text = [
-        item.song.title,
-        item.song.artist,
-        item.song.album,
-        ...(item.song.searchTranl ?? []),
-      ]
-        .join(" ")
-        .toLowerCase();
-
-      return text.includes(input);
-    }
-    return item.playlist.title.toLowerCase().includes(input);
+  const searchResults = songs.filter((song) => {
+    const text = [song.title, song.artist, song.album].join(" ").toLowerCase();
+    return text.includes(input);
   });
 
   return (
@@ -32,18 +40,14 @@ export default function Search() {
       <SearchBar value={search} onChangeText={setSearch} />
 
       <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps="handled">
-        {search === "" && (
-          <Text style={[global.header1, { color: t.mutedText }]}>Recent</Text>
+        {search === "" ? (
+          <AppText style={{ color: t.mutedText, marginTop: 24 }}>
+            Recently Played
+          </AppText>
+        ) : (
+          searchResults.map((song) => <SongTile key={song.id} song={song} />)
         )}
-        {searchResults.map((item) => (
-          <SearchRow
-            key={item.type === "song" ? item.song.id : item.playlist.id}
-            item={item}
-          />
-        ))}
       </ScrollView>
     </View>
   );
 }
-
-const styles = StyleSheet.create({});

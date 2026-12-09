@@ -34,8 +34,7 @@ export default function PlayerPopup() {
         <View style={styles.playerLeft}>
           <SongArt uri={currentSong?.albumArt} />
           <View>
-            {/* this gives a syntax error but it works so idk */}
-            <AppText title>{maxTitleLength(currentSong?.title)}</AppText>
+            <AppText title>{maxTitleLength(currentSong?.title ?? "")}</AppText>
             <AppText>
               {[currentSong?.album, currentSong?.artist]
                 .filter(Boolean)

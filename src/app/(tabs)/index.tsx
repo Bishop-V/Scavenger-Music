@@ -3,7 +3,7 @@ import { useTheme } from "@/style/global";
 import LibraryCard from "@/components/library/LibraryCard";
 import { useCallback, useState } from "react";
 import { useFocusEffect, useNavigation } from "expo-router";
-import getUserPlaylists, { createPlaylist } from "@/data/playlists";
+import { createPlaylist, getUserPlaylists } from "@/data/playlists";
 import type { Playlist } from "@/types/Playlist";
 import { AppText, AppTextInput } from "@/style/text";
 import { LibraryHeaderRight } from "@/components/library/LibraryHeaderRight";

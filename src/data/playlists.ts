@@ -5,7 +5,7 @@ import { randomUUID } from "expo-crypto";
 import { getSongs } from "./songs";
 const file = new File(Paths.document, "playlists.json");
 
-export default async function getUserPlaylists(): Promise<Playlist[]> {
+export async function getUserPlaylists(): Promise<Playlist[]> {
   if (!file.exists) return [];
 
   const data: { playlists: Playlist[] } = JSON.parse(await file.text());
@@ -25,7 +25,7 @@ export function createPlaylist(title: string): Playlist[] {
   return data.playlists;
 }
 
-//Returns the updated playlist if successful, returns null if it does not exist.
+//Returns the updated playlist, returns null if it does not exist
 export async function deletePlaylist(
   id: Playlist["id"],
 ): Promise<Playlist[] | null> {
@@ -47,4 +47,41 @@ export async function getPlaylistSongs(playlist: Playlist): Promise<Song[]> {
   return playlist.songIds
     .map((id) => songsById[id])
     .filter((song) => song !== undefined);
+}
+
+//Returns the updated playlist, returns null if it does not exist
+export async function deleteSongFromPlaylist(
+  id: Playlist["id"],
+  songId: Song["id"],
+): Promise<Playlist[] | null> {
+  const data: { playlists: Playlist[] } = JSON.parse(await file.text());
+
+  const playlist = data.playlists.find((playlist) => playlist.id === id);
+
+  if (!playlist) return null;
+
+  playlist.songIds = playlist.songIds.filter((item) => item !== songId);
+  file.write(JSON.stringify(data));
+
+  return data.playlists;
+}
+
+//Returns the updated playlists if successful, returns null if it does not exist.
+//Songs already in the playlist are blocked from being added again.
+export async function addSongToPlaylist(
+  id: Playlist["id"],
+  songId: Song["id"],
+): Promise<Playlist[] | null> {
+  const data: { playlists: Playlist[] } = JSON.parse(await file.text());
+
+  const playlist = data.playlists.find((playlist) => playlist.id === id);
+
+  if (!playlist) return null;
+
+  if (!playlist.songIds.includes(songId)) {
+    playlist.songIds.push(songId);
+    file.write(JSON.stringify(data));
+  }
+
+  return data.playlists;
 }

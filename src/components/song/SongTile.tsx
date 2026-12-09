@@ -7,9 +7,10 @@ import { Pressable, StyleSheet, View } from "react-native";
 import SongArt from "./SongArt";
 type Props = {
   song: Song;
+  onMenuPress: (song: Song) => void;
 };
 
-export default function SongTile({ song }: Props) {
+export default function SongTile({ song, onMenuPress }: Props) {
   const t = useTheme();
   const { playSongs } = usePlayback();
   const artist = song.artist ? song.artist : "N/A";
@@ -30,7 +31,7 @@ export default function SongTile({ song }: Props) {
           </AppText>
         </View>
       </Pressable>
-      <Pressable onPress={() => {}} style={styles.menu}>
+      <Pressable onPress={() => onMenuPress(song)} style={styles.menu}>
         <AppIcon name="dots-vertical" />
       </Pressable>
     </View>

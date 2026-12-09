@@ -11,12 +11,17 @@ import {
 import SongTile from "@/components/song/SongTile";
 import PlayButton from "@/components/player/PlayButton";
 import { usePlayback } from "@/context/PlaybackContext";
-import getUserPlaylists, { deletePlaylist } from "@/data/playlists";
+import {
+  deletePlaylist,
+  deleteSongFromPlaylist,
+  getUserPlaylists,
+} from "@/data/playlists";
 import { getSongs } from "@/data/songs";
 import { useTheme } from "@/style/global";
 import { AppIcon } from "@/style/icon";
 import PlayerPopup from "@/components/player/PlayerPopup";
 import type { Song } from "@/types/Song";
+import SongModal from "@/components/song/SongModal";
 
 function PlaylistStatus() {
   const { status } = usePlayback();
@@ -44,6 +49,7 @@ export default function PlaylistPage() {
 
   const [title, setTitle] = useState("Playlist");
   const [songs, setSongs] = useState<Song[]>([]);
+  const [menuSong, setMenuSong] = useState<Song | null>(null);
 
   async function handleDelete() {
     //Just in case
@@ -58,6 +64,22 @@ export default function PlaylistPage() {
       router.back();
     } catch {
       Alert.alert("Could not delete playlist");
+    }
+  }
+
+  async function handleRemoveSong(song: Song) {
+    if (!canEdit) return;
+
+    try {
+      const newPlaylists = await deleteSongFromPlaylist(playlist, song.id);
+      if (newPlaylists === null) {
+        Alert.alert("Playlist not found");
+        return;
+      }
+      setSongs(songs.filter((item) => item.id !== song.id));
+      setMenuSong(null);
+    } catch {
+      Alert.alert("Could not remove song");
     }
   }
 
@@ -91,6 +113,13 @@ export default function PlaylistPage() {
           headerStyle: { backgroundColor: t.sectionBg },
         }}
       />
+      {menuSong && (
+        <SongModal
+          song={menuSong}
+          onClose={() => setMenuSong(null)}
+          onRemove={canEdit ? () => handleRemoveSong(menuSong) : undefined}
+        />
+      )}
       <ScrollView>
         <View style={[styles.controls, { backgroundColor: t.sectionBg }]}>
           <View style={styles.controlsLeft}>
@@ -109,7 +138,11 @@ export default function PlaylistPage() {
         </View>
         <View style={styles.songList}>
           {songs.map((song, index) => (
-            <SongTile key={`${song.id}-${index}`} song={song} />
+            <SongTile
+              key={`${song.id}-${index}`}
+              song={song}
+              onMenuPress={setMenuSong}
+            />
           ))}
         </View>
       </ScrollView>

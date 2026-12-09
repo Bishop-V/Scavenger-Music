@@ -8,11 +8,13 @@ import { Song } from "@/types/Song";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { ScrollView, View } from "react-native";
+import SongModal from "@/components/song/SongModal";
 
 export default function Search() {
   const t = useTheme();
   const [search, setSearch] = useState("");
   const [songs, setSongs] = useState<Song[]>([]);
+  const [menuSong, setMenuSong] = useState<Song | null>(null);
   const { recentlyPlayed } = usePlayback();
 
   useFocusEffect(
@@ -44,7 +46,9 @@ export default function Search() {
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <SearchBar value={search} onChangeText={setSearch} />
-
+      {menuSong && (
+        <SongModal song={menuSong} onClose={() => setMenuSong(null)} />
+      )}
       <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps="handled">
         {search === "" ? (
           <>
@@ -52,11 +56,13 @@ export default function Search() {
               Recently Played
             </AppText>
             {recentlyPlayedSongs.map((song) => (
-              <SongTile key={song.id} song={song} />
+              <SongTile key={song.id} song={song} onMenuPress={setMenuSong} />
             ))}
           </>
         ) : (
-          searchResults.map((song) => <SongTile key={song.id} song={song} />)
+          searchResults.map((song) => (
+            <SongTile key={song.id} song={song} onMenuPress={setMenuSong} />
+          ))
         )}
       </ScrollView>
     </View>

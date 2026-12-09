@@ -1,4 +1,4 @@
-import SongArt from "@/components/song/SongArt";
+import SongArt from "./SongArt";
 import { usePlayback } from "@/context/PlaybackContext";
 import { AppText } from "@/style/text";
 import { Song } from "@/types/Song";

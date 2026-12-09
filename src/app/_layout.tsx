@@ -27,10 +27,23 @@ function RootNavigator() {
         headerTitleStyle: fonts.title,
         headerTintColor: t.text,
         headerShadowVisible: false,
+        statusBarStyle: t.isDark ? "light" : "dark",
         contentStyle: { backgroundColor: t.bg },
       }}
     >
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+
+      {/* https://docs.expo.dev/router/advanced/stack/#available-header-and-screen-options */}
+      <Stack.Screen
+        name="now-playing"
+        options={{
+          title: "Now Playing",
+          presentation: "formSheet",
+          sheetCornerRadius: 20,
+          sheetAllowedDetents: [1],
+          headerShown: false,
+        }}
+      />
     </Stack>
   );
 }

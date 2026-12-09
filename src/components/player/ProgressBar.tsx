@@ -1,6 +1,7 @@
 import { usePlayback } from "@/context/PlaybackContext";
 import { useTheme } from "@/style/global";
-import { AppText } from "@/style/text";
+import { Host } from "@expo/ui";
+import { LinearProgressIndicator } from "@expo/ui/jetpack-compose";
 import { StyleSheet, View } from "react-native";
 
 export default function ProgressBar() {
@@ -8,15 +9,12 @@ export default function ProgressBar() {
   const { status, currentSong } = usePlayback();
 
   return (
-    <View style={[{ backgroundColor: t.card }, styles.main]}>
-      <View style={styles.progbar} />
-
-      <AppText>
-        Track: {status.currentIndex + 1} / {status.trackCount}
-      </AppText>
-      <AppText>
-        Time: {status.currentTime}s / {status.duration}s
-      </AppText>
+    <View style={[styles.main]}>
+      <Host matchContents>
+        <LinearProgressIndicator
+          progress={status.currentTime / status.duration}
+        />
+      </Host>
     </View>
   );
 }

@@ -1,16 +1,34 @@
-import { Image, StyleSheet, View } from "react-native";
 import { useTheme } from "@/style/global";
 import { AppIcon } from "@/style/icon";
+import { Image, StyleSheet, View } from "react-native";
 
-export default function SongArt({ uri }: { uri?: string }) {
+export default function SongArt({
+  uri,
+  size = 48,
+}: {
+  uri?: string;
+  size?: number;
+}) {
   const t = useTheme();
 
   if (uri) {
-    return <Image style={styles.main} resizeMode="cover" source={{ uri }} />;
+    return (
+      <Image
+        style={[styles.main, { width: size }]}
+        resizeMode="cover"
+        source={{ uri }}
+      />
+    );
   }
 
   return (
-    <View style={[styles.main, styles.placeholder, { backgroundColor: t.card }]}>
+    <View
+      style={[
+        styles.main,
+        styles.placeholder,
+        { width: size, backgroundColor: t.card },
+      ]}
+    >
       <AppIcon name="music" color={t.mutedText} />
     </View>
   );
@@ -18,7 +36,6 @@ export default function SongArt({ uri }: { uri?: string }) {
 
 const styles = StyleSheet.create({
   main: {
-    width: 48,
     aspectRatio: 1,
     borderRadius: 4,
   },

@@ -1,18 +1,18 @@
+import { getPlaylistSongs } from "@/data/playlists";
+import type { Playlist } from "@/types/Playlist";
+import type { Song } from "@/types/Song";
 import {
-  useAudioPlaylist,
-  useAudioPlaylistStatus,
-  type AudioPlaylistStatus,
+    useAudioPlaylist,
+    useAudioPlaylistStatus,
+    type AudioPlaylistStatus,
 } from "expo-audio";
 import {
-  createContext,
-  useEffect,
-  useState,
-  useContext,
-  type PropsWithChildren,
+    createContext,
+    useContext,
+    useEffect,
+    useState,
+    type PropsWithChildren,
 } from "react";
-import type { Song } from "@/types/Song";
-import type { Playlist } from "@/types/Playlist";
-import { getPlaylistSongs } from "@/data/playlists";
 
 type Playback = {
   status: AudioPlaylistStatus;
@@ -21,6 +21,7 @@ type Playback = {
   togglePlay: () => void;
   previousTrack: () => void;
   nextTrack: () => void;
+  seekTo: (seconds: number) => void;
 };
 
 const PlaybackContext = createContext<Playback | null>(null);
@@ -70,6 +71,7 @@ export function PlaybackProvider({ children }: PropsWithChildren) {
         togglePlay,
         nextTrack: () => player.next(),
         previousTrack: () => player.previous(),
+        seekTo: (seconds: number) => player.seekTo(seconds),
       }}
     >
       {children}

@@ -31,12 +31,18 @@ export default function NowPlaying() {
               .join(" - ")}
           </AppText>
         </View>
+        <View style={styles.songProgress}>
+          {/* TODO figure out the seconds */}
+          {/* might get rid of seconds */}
+          <AppText>{status.currentTime.toFixed(0)}</AppText>
+          <ProgressBar />
+          {/* <AppText>{status.duration.toFixed(0)}</AppText> */}
+        </View>
 
-        <ProgressBar />
         <View style={styles.playerButtons}>
-          <NextButton size={60} />
-          <PlayButton size={60} />
           <PreviousButton size={60} />
+          <PlayButton size={60} />
+          <NextButton size={60} />
         </View>
       </View>
     </View>
@@ -68,5 +74,8 @@ const styles = StyleSheet.create({
     height: 44,
     alignItems: "center",
     justifyContent: "center",
+  },
+  songProgress: {
+    flexDirection: "row",
   },
 });

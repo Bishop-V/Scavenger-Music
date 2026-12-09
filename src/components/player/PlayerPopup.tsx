@@ -6,6 +6,7 @@ import SongArt from "@/components/song/SongArt";
 import NextButton from "./NextButton";
 import PreviousButton from "./PreviousButton";
 import { AppText } from "@/style/text";
+import { router } from "expo-router";
 //import ProgressBar from "./ProgressBar";
 export default function PlayerPopup() {
   const { status, currentSong } = usePlayback();
@@ -17,7 +18,10 @@ export default function PlayerPopup() {
   }
 
   return (
-    <Pressable style={[styles.main, { backgroundColor: t.sectionBg }]}>
+    <Pressable
+      onPress={() => router.navigate("/now-playing")}
+      style={[styles.main, { backgroundColor: t.sectionBg }]}
+    >
       <View style={[styles.controls]}>
         <View style={styles.playerLeft}>
           <SongArt uri={currentSong?.albumArt} />

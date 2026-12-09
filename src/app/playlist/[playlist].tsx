@@ -8,7 +8,7 @@ import {
   Text,
   View,
 } from "react-native";
-import SongTile from "@/components/playlist/SongTile";
+import SongTile from "@/components/song/SongTile";
 import PlayButton from "@/components/player/PlayButton";
 import { usePlayback } from "@/context/PlaybackContext";
 import getUserPlaylists, { deletePlaylist } from "@/data/playlists";

@@ -34,7 +34,7 @@ export default function NowPlaying() {
         <View style={styles.songProgress}>
           {/* TODO figure out the seconds */}
           {/* might get rid of seconds */}
-          <AppText>{status.currentTime.toFixed(0)}</AppText>
+          {/* <AppText>{status.currentTime.toFixed(0)}</AppText> */}
           <ProgressBar />
           {/* <AppText>{status.duration.toFixed(0)}</AppText> */}
         </View>

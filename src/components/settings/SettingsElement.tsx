@@ -2,11 +2,11 @@ import { ComponentProps } from "react";
 import { View, StyleSheet, Pressable } from "react-native";
 import { useTheme } from "@/style/global";
 import { AppText } from "@/style/text";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { AppIcon } from "@/style/icon";
 
 type Props = {
   onPress?: () => void;
-  icon: ComponentProps<typeof MaterialCommunityIcons>["name"];
+  icon: ComponentProps<typeof AppIcon>["name"];
   title: string;
   description: string;
 };
@@ -20,7 +20,7 @@ export default function SettingsElement({
   const t = useTheme();
   return (
     <Pressable onPress={onPress} style={styles.row}>
-      <MaterialCommunityIcons name={icon} size={40} color={t.text} />
+      <AppIcon name={icon} size={40} />
       <View style={styles.labels}>
         <AppText title style={styles.title}>
           {title}

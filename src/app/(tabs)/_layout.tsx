@@ -1,12 +1,11 @@
-import { View, StyleSheet } from "react-native";
+import PlayerPopup from "@/components/player/PlayerPopup";
+import { useTheme } from "@/style/global";
+import { AppIcon } from "@/style/icon";
+import { useFontStyles } from "@/style/text";
 import { Tabs } from "expo-router";
 import { BottomTabBar } from "expo-router/js-tabs";
+import { StyleSheet, View } from "react-native";
 
-import global, { useTheme } from "@/style/global";
-import { useFontStyles } from "@/style/text";
-import { HomeHeaderRight } from "@/components/header/HomeHeader";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
-import PlayerPopup from "@/components/PlayerPopup/PlayerPopup";
 export default function TabLayout() {
   const t = useTheme();
   const fonts = useFontStyles();
@@ -26,7 +25,7 @@ export default function TabLayout() {
         headerStatusBarHeight: 20,
         headerShadowVisible: false,
         tabBarStyle: {
-          backgroundColor: t.bg,
+          backgroundColor: t.sectionBg,
           borderTopColor: t.cardBorder,
           borderTopWidth: 0.2,
           justifyContent: "center",
@@ -43,37 +42,11 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: "Home",
-          // headerTitle: () => <HomeHeaderTitle />,
-          //
-          headerRight: () => <HomeHeaderRight />,
-
-          tabBarIcon: ({ color, focused }) => (
-            <View style={[styles.focusPill, focused && focusHighlight]}>
-              <MaterialCommunityIcons
-                name={"home"}
-                style={global.icon}
-                color={color}
-              />
-            </View>
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="library"
-        options={{
           title: "Library",
-          // headerTitle: () => <HomeHeaderTitle />,
-          //
-          //headerRight: () => <LibraryHeaderRight />,
 
           tabBarIcon: ({ color, focused }) => (
             <View style={[styles.focusPill, focused && focusHighlight]}>
-              <MaterialCommunityIcons
-                name={"minidisc"}
-                style={global.icon}
-                color={color}
-              />
+              <AppIcon name="minidisc" color={color} />
             </View>
           ),
         }}
@@ -86,11 +59,19 @@ export default function TabLayout() {
           headerTitle: "",
           tabBarIcon: ({ color, focused }) => (
             <View style={[styles.focusPill, focused && focusHighlight]}>
-              <MaterialCommunityIcons
-                name={"magnify"}
-                style={global.icon}
-                color={color}
-              />
+              <AppIcon name="magnify" color={color} />
+            </View>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: "Settings",
+          headerShown: false,
+          tabBarIcon: ({ color, focused }) => (
+            <View style={[styles.focusPill, focused && focusHighlight]}>
+              <AppIcon name="cog" color={color} />
             </View>
           ),
         }}

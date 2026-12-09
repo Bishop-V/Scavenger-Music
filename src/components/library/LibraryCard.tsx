@@ -1,24 +1,27 @@
 import { ComponentProps } from "react";
-import { StyleSheet, Pressable } from "react-native";
-import { useTheme } from "@/style/global";
+import { StyleSheet, Pressable, View } from "react-native";
 import { AppText } from "@/style/text";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { AppIcon } from "@/style/icon";
 import { router, type Href } from "expo-router";
-
 type Props = {
-  icon: ComponentProps<typeof MaterialCommunityIcons>["name"];
+  icon: ComponentProps<typeof AppIcon>["name"];
   title: string;
   href: Href;
 };
 
 export default function LibraryCard({ icon, title, href }: Props) {
-  const t = useTheme();
   return (
     <Pressable style={styles.row} onPress={() => router.navigate(href)}>
-      <MaterialCommunityIcons name={icon} size={52} color={t.text} />
-      <AppText title style={styles.title}>
-        {title}
-      </AppText>
+      <View style={styles.rowLeft}>
+        <AppIcon name={icon} size={36} />
+        <AppText title style={styles.title}>
+          {title}
+        </AppText>
+      </View>
+
+      {/* <Pressable style={styles.menu} onPress={() => {}}>
+        <AppIcon name="dots-vertical" />
+      </Pressable> */}
     </Pressable>
   );
 }
@@ -27,12 +30,23 @@ const styles = StyleSheet.create({
   row: {
     minHeight: 70,
     paddingVertical: 8,
+    paddingHorizontal: 4,
     flexDirection: "row",
     alignItems: "center",
-    gap: 20,
+  },
+  rowLeft: {
+    flex: 1,
+    minWidth: 0,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
   },
   title: {
     flex: 1,
     fontSize: 24,
   },
+  // menu: {
+  //   alignItems: "center",
+  //   justifyContent: "center",
+  // },
 });

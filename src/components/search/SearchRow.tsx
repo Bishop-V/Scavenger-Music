@@ -1,6 +1,6 @@
-import global, { useTheme } from "@/style/global";
+import { useTheme } from "@/style/global";
 import { RecentItem } from "@/types/RecentItem";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { AppIcon } from "@/style/icon";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function SearchRow({ item }: { item: RecentItem }) {
@@ -16,10 +16,7 @@ export default function SearchRow({ item }: { item: RecentItem }) {
           />
         ) : (
           <View style={[styles.thumbnail, { backgroundColor: t.card }]}>
-            <MaterialCommunityIcons
-              name="music"
-              style={[global.icon, { color: t.mutedText }]}
-            />
+            <AppIcon name="music" color={t.mutedText} />
           </View>
         )}
         <View style={styles.textBox}>
@@ -29,10 +26,7 @@ export default function SearchRow({ item }: { item: RecentItem }) {
           </Text>
         </View>
         <Pressable>
-          <MaterialCommunityIcons
-            name="dots-vertical"
-            style={[global.icon, { color: t.text }]}
-          />
+          <AppIcon name="dots-vertical" />
         </Pressable>
       </View>
     );

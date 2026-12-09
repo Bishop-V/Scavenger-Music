@@ -41,3 +41,9 @@ Made by: Anastasia Barter, Iris Dunbar, Ash Burn, and Ashley Hearn
 [Special Gothic](https://fonts.google.com/specimen/Special+Gothic?preview.script=Latn)
 by Alistair McCready. © 2023 The Special Gothic Project Authors.
 [SIL Open Font License 1.1](https://github.com/google/fonts/blob/main/ofl/specialgothic/OFL.txt)
+
+### Icons
+
+[Material Design Icons](https://pictogrammers.com/library/mdi/)
+by Pictogrammers.
+[Apache License 2.0](https://pictogrammers.com/docs/general/license/)

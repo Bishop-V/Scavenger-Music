@@ -1,3 +1,9 @@
+import NextButton from "@/components/player/NextButton";
+import PlayButton from "@/components/player/PlayButton";
+import PreviousButton from "@/components/player/PreviousButton";
+import ProgressBar from "@/components/player/ProgressBar";
+import SongArt from "@/components/song/SongArt";
+import { usePlayback } from "@/context/PlaybackContext";
 import { useTheme } from "@/style/global";
 import { AppIcon } from "@/style/icon";
 import { AppText } from "@/style/text";
@@ -6,6 +12,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 
 export default function NowPlaying() {
   const t = useTheme();
+  const { status, currentSong } = usePlayback();
 
   return (
     <View style={[styles.main, { backgroundColor: t.sectionBg }]}>
@@ -14,7 +21,24 @@ export default function NowPlaying() {
           <AppIcon name="chevron-down" size={28} />
         </Pressable>
       </View>
-      <View style={styles.player}></View>
+      <View style={styles.player}>
+        <SongArt size={200}></SongArt>
+        <View>
+          <AppText title>{currentSong?.title}</AppText>
+          <AppText>
+            {[currentSong?.album, currentSong?.artist]
+              .filter(Boolean)
+              .join(" - ")}
+          </AppText>
+        </View>
+
+        <ProgressBar />
+        <View style={styles.playerButtons}>
+          <NextButton size={60} />
+          <PlayButton size={60} />
+          <PreviousButton size={60} />
+        </View>
+      </View>
     </View>
   );
 }
@@ -32,6 +56,12 @@ const styles = StyleSheet.create({
   player: {
     justifyContent: "center",
     display: "flex",
+    alignItems: "center",
+    gap: 10,
+  },
+  playerButtons: {
+    justifyContent: "center",
+    flexDirection: "row",
   },
   closeButton: {
     width: 44,

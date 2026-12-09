@@ -1,14 +1,22 @@
-import { View, StyleSheet, Pressable } from "react-native";
-import { useTheme } from "@/style/global";
-import { usePlayback } from "@/context/PlaybackContext";
-import PlayButton from "./PlayButton";
 import SongArt from "@/components/song/SongArt";
-import NextButton from "./NextButton";
-import PreviousButton from "./PreviousButton";
+import { usePlayback } from "@/context/PlaybackContext";
+import { useTheme } from "@/style/global";
 import { AppText } from "@/style/text";
 import { router } from "expo-router";
+import { Pressable, StyleSheet, View } from "react-native";
+import NextButton from "./NextButton";
+import PlayButton from "./PlayButton";
+import PreviousButton from "./PreviousButton";
 //import ProgressBar from "./ProgressBar";
 export default function PlayerPopup() {
+  function maxTitleLength(title: String) {
+    // idk why but the lower the number more characters show, it works this way
+    const maxLength: number = 6;
+    if (title.length <= maxLength) return title;
+    // I put the math in wrong I think but it works really well this way
+    return title.slice(0, title.length - maxLength - 3) + "...";
+  }
+
   const { status, currentSong } = usePlayback();
   const t = useTheme();
 
@@ -26,7 +34,7 @@ export default function PlayerPopup() {
         <View style={styles.playerLeft}>
           <SongArt uri={currentSong?.albumArt} />
           <View>
-            <AppText title>{currentSong?.title}</AppText>
+            <AppText title>{maxTitleLength(currentSong?.title ?? "")}</AppText>
             <AppText>
               {[currentSong?.album, currentSong?.artist]
                 .filter(Boolean)
@@ -66,5 +74,8 @@ const styles = StyleSheet.create({
     gap: "4%",
     height: "100%",
     alignItems: "center",
+  },
+  songTitle: {
+    flex: 1,
   },
 });

@@ -1,10 +1,10 @@
-import SongArt from "./SongArt";
 import { usePlayback } from "@/context/PlaybackContext";
+import { useTheme } from "@/style/global";
+import { AppIcon } from "@/style/icon";
 import { AppText } from "@/style/text";
 import { Song } from "@/types/Song";
-import { AppIcon } from "@/style/icon";
 import { Pressable, StyleSheet, View } from "react-native";
-import { useTheme } from "@/style/global";
+import SongArt from "./SongArt";
 type Props = {
   song: Song;
 };

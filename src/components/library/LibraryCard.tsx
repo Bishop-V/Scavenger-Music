@@ -18,10 +18,6 @@ export default function LibraryCard({ icon, title, href }: Props) {
           {title}
         </AppText>
       </View>
-
-      {/* <Pressable style={styles.menu} onPress={() => {}}>
-        <AppIcon name="dots-vertical" />
-      </Pressable> */}
     </Pressable>
   );
 }
@@ -45,8 +41,4 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 24,
   },
-  // menu: {
-  //   alignItems: "center",
-  //   justifyContent: "center",
-  // },
 });

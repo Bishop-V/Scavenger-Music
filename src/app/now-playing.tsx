@@ -12,7 +12,7 @@ import { Pressable, StyleSheet, View, useWindowDimensions } from "react-native";
 
 export default function NowPlaying() {
   const t = useTheme();
-  const { status, currentSong } = usePlayback();
+  const { currentSong } = usePlayback();
   const { width } = useWindowDimensions();
 
   return (
@@ -34,11 +34,7 @@ export default function NowPlaying() {
             </AppText>
           </View>
           <View style={styles.songProgress}>
-            {/* TODO figure out the seconds */}
-            {/* might get rid of seconds */}
-            {/* <AppText>{status.currentTime.toFixed(0)}</AppText> */}
             <ProgressBar />
-            {/* <AppText>{status.duration.toFixed(0)}</AppText> */}
           </View>
 
           <View style={styles.playerButtons}>

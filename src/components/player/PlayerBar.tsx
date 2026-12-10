@@ -4,9 +4,7 @@ import { useTheme } from "@/style/global";
 import { AppText } from "@/style/text";
 import { router } from "expo-router";
 import { Pressable, StyleSheet, View } from "react-native";
-import NextButton from "./NextButton";
 import PlayButton from "./PlayButton";
-import PreviousButton from "./PreviousButton";
 import ProgressBar from "./ProgressBar";
 export default function PlayerBar() {
   const { status, currentSong } = usePlayback();

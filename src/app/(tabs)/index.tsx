@@ -1,13 +1,12 @@
 import { Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useTheme } from "@/style/global";
 import LibraryCard from "@/components/library/LibraryCard";
-import { useCallback, useState } from "react";
+import { useCallback, useLayoutEffect, useState } from "react";
 import { useFocusEffect, useNavigation } from "expo-router";
 import { createPlaylist, getUserPlaylists } from "@/data/playlists";
 import type { Playlist } from "@/types/Playlist";
 import { AppText, AppTextInput } from "@/style/text";
 import { LibraryHeaderRight } from "@/components/library/LibraryHeaderRight";
-import { useLayoutEffect } from "react";
 export default function Library() {
   const t = useTheme();
   const [playlists, setPlaylists] = useState<Playlist[]>([]);

@@ -127,9 +127,6 @@ export default function PlaylistPage() {
               <Pressable onPress={() => setDeleteOpen(true)}>
                 <AppIcon size={27} name="trash-can" />
               </Pressable>
-              <Pressable>
-                <AppIcon size={27} name="pencil" />
-              </Pressable>
             </View>
           )}
         </View>
@@ -174,5 +171,4 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 20,
   },
-  PlayButton: {},
 });

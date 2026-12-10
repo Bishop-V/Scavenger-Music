@@ -85,9 +85,6 @@ const global = StyleSheet.create({
   icon: {
     fontSize: 20,
   },
-  iconHuge: {
-    fontSize: 60,
-  },
   header1: {
     fontSize: 23,
   },

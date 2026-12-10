@@ -4,7 +4,7 @@ import { usePlayback } from "@/context/PlaybackContext";
 import { getSongs } from "@/data/songs";
 import { useTheme } from "@/style/global";
 import { AppText } from "@/style/text";
-import { Song } from "@/types/Song";
+import type { Song } from "@/types/Song";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";

@@ -1,8 +1,8 @@
 import { Pressable, StyleSheet } from "react-native";
 import { AppIcon } from "@/style/icon";
 import { usePlayback } from "@/context/PlaybackContext";
-import { Song } from "@/types/Song";
-import { Playlist } from "@/types/Playlist";
+import type { Song } from "@/types/Song";
+import type { Playlist } from "@/types/Playlist";
 
 type Props = {
   songs?: Song | Song[] | Playlist;

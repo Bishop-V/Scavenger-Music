@@ -24,7 +24,7 @@ export default function Settings() {
   ];
 
   return (
-    <ScrollView style={[{ backgroundColor: t.bg }]}>
+    <ScrollView style={{ backgroundColor: t.bg }}>
       {SettingsArray.map((item) => (
         <SettingsElement key={item.title} {...item} />
       ))}

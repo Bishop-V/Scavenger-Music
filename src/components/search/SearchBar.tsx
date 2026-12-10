@@ -17,7 +17,7 @@ export default function SearchBar({
         { backgroundColor: t.card, borderColor: t.cardBorder },
       ]}
     >
-      <View style={[styles.searchBarLeft]}>
+      <View style={styles.searchBarLeft}>
         <AppIcon name="magnify" />
         <AppTextInput
           style={styles.input}
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: "row",
     alignItems: "center",
-    gap: "1%",
+    gap: 4,
   },
   input: {
     flex: 1,

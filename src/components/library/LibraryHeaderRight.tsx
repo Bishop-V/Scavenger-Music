@@ -4,7 +4,7 @@ import { handleLibraryRefresh } from "@/data/musicFolder";
 import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
 import { useState } from "react";
 //May want better feedback here, refresh is too fast for the animation to load
-export function LibraryHeaderRight({ onAdd }: { onAdd: () => void }) {
+export default function LibraryHeaderRight({ onAdd }: { onAdd: () => void }) {
   const t = useTheme();
   const [isRefreshing, setIsRefreshing] = useState(false);
 
@@ -41,11 +41,10 @@ export function LibraryHeaderRight({ onAdd }: { onAdd: () => void }) {
 
 const styles = StyleSheet.create({
   main: {
-    display: "flex",
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
-    gap: "15",
+    gap: 15,
   },
   button: {
     width: 44,

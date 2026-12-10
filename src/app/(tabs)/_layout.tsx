@@ -40,9 +40,11 @@ export default function TabLayout() {
       }}
     >
       <Tabs.Screen
-        name="index"
+        name="(library)"
         options={{
           title: "Library",
+          headerShown: false,
+          sceneStyle: { backgroundColor: t.bg },
 
           tabBarIcon: ({ color, focused }) => (
             <View style={[styles.focusPill, focused && focusHighlight]}>

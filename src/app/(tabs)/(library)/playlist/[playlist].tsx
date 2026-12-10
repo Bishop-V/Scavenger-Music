@@ -11,7 +11,6 @@ import {
 import { getSongs } from "@/data/songs";
 import { useTheme } from "@/style/global";
 import { AppIcon } from "@/style/icon";
-import PlayerBar from "@/components/player/PlayerBar";
 import type { Song } from "@/types/Song";
 import type { Playlist } from "@/types/Playlist";
 import SongModal from "@/components/song/SongModal";
@@ -146,7 +145,6 @@ export default function PlaylistPage() {
           ))}
         </View>
       </ScrollView>
-      <PlayerBar />
     </View>
   );
 }
@@ -161,7 +159,6 @@ const styles = StyleSheet.create({
   },
   controls: {
     flex: 1,
-    display: "flex",
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
@@ -171,7 +168,6 @@ const styles = StyleSheet.create({
   },
   controlsLeft: {},
   controlsRight: {
-    display: "flex",
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",

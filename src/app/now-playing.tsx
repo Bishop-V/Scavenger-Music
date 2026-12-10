@@ -51,7 +51,6 @@ export default function NowPlaying() {
 const styles = StyleSheet.create({
   main: {
     flex: 1,
-    display: "flex",
   },
   header: {
     flexDirection: "row",
@@ -61,9 +60,8 @@ const styles = StyleSheet.create({
   player: {
     flex: 1,
     justifyContent: "center",
-    display: "flex",
     alignItems: "center",
-    gap: "3%",
+    gap: 24,
     paddingHorizontal: "5%",
   },
   playerButtons: {
@@ -80,13 +78,11 @@ const styles = StyleSheet.create({
     flexDirection: "row",
   },
   playerInfo: {
-    display: "flex",
-    gap: "3%",
+    gap: 8,
     width: "100%",
   },
   playerText: {
-    display: "flex",
-    gap: "4%",
+    gap: 8,
     justifyContent: "space-between",
   },
 });

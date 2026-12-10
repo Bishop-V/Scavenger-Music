@@ -13,7 +13,7 @@ type Props = {
 export default function SongTile({ song, onMenuPress }: Props) {
   const t = useTheme();
   const { playSongs } = usePlayback();
-  const artist = song.artist ? song.artist : "N/A";
+  const artist = song.artist ? song.artist : "Unknown artist";
   const metadata = song.album ? `${artist} · ${song.album}` : artist;
 
   const play = () => playSongs([song]);

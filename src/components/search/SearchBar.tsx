@@ -1,4 +1,3 @@
-//Skeleton for settings options.
 import { useTheme } from "@/style/global";
 import { AppIcon } from "@/style/icon";
 import { StyleSheet, View } from "react-native";

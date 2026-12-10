@@ -13,7 +13,7 @@ to "scavenge" music for use in the app.
 ### Required tools
 
 - Node.js and npm
-- An Android emulator or and Android phone with Expo Go installed.
+- An Android emulator or an Android phone with Expo Go installed.
 
 ### Install and run
 
@@ -21,13 +21,12 @@ From the project folder run:
 
 `npm ci`
 
-
-
-
 `npm start`
 
 Once started, press "a" to open in a running Android emulator, or scan the QR
 code in Expo Go.
+
+Choose your music folder in Settings -> Library before using the app.
 
 ## Team members
 
@@ -35,7 +34,7 @@ Made by: Anastasia Barter, Iris Dunbar, Ash Burn, and Ashley Hearn
 
 ## Attribution
 
-### Font
+### Fonts
 
 [Special Gothic](https://fonts.google.com/specimen/Special+Gothic?preview.script=Latn)
 by Alistair McCready. © 2023 The Special Gothic Project Authors.
@@ -43,6 +42,6 @@ by Alistair McCready. © 2023 The Special Gothic Project Authors.
 
 ### Icons
 
-[Material Design Icons](https://pictogrammers.com/library/mdi/)
-by Pictogrammers.
+[Material Design Icons](https://pictogrammers.com/library/mdi/) by
+Pictogrammers.
 [Apache License 2.0](https://pictogrammers.com/docs/general/license/)

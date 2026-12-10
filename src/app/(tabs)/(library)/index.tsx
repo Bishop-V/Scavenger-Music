@@ -6,7 +6,7 @@ import { useFocusEffect, useNavigation } from "expo-router";
 import { createPlaylist, getUserPlaylists } from "@/data/playlists";
 import type { Playlist } from "@/types/Playlist";
 import { AppText, AppTextInput } from "@/style/text";
-import { LibraryHeaderRight } from "@/components/library/LibraryHeaderRight";
+import LibraryHeaderRight from "@/components/library/LibraryHeaderRight";
 export default function Library() {
   const t = useTheme();
   const [playlists, setPlaylists] = useState<Playlist[]>([]);
@@ -53,7 +53,7 @@ export default function Library() {
   }
 
   return (
-    <ScrollView style={[{ backgroundColor: t.bg }]}>
+    <ScrollView style={[styles.main, { backgroundColor: t.bg }]}>
       <Modal
         visible={newPlaylistOpen}
         transparent
@@ -130,6 +130,9 @@ export default function Library() {
 }
 
 const styles = StyleSheet.create({
+  main: {
+    paddingHorizontal: 16,
+  },
   newPlaylist: {
     flex: 1,
     justifyContent: "center",

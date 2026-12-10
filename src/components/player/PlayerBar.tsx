@@ -20,7 +20,7 @@ export default function PlayerBar() {
       onPress={() => router.navigate("/now-playing")}
       style={[styles.main, { backgroundColor: t.sectionBg }]}
     >
-      <View style={[styles.controls]}>
+      <View style={styles.controls}>
         <View style={styles.playerLeft}>
           <SongArt uri={currentSong?.albumArt} />
           <View style={styles.songTitle}>

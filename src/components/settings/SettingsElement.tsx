@@ -1,4 +1,4 @@
-import { ComponentProps } from "react";
+import type { ComponentProps } from "react";
 import { View, StyleSheet, Pressable } from "react-native";
 import { useTheme } from "@/style/global";
 import { AppText } from "@/style/text";

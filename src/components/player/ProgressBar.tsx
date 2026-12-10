@@ -11,7 +11,7 @@ export default function ProgressBar() {
   const progress = status.currentTime;
 
   return (
-    <View style={[styles.main]}>
+    <View style={styles.main}>
       <Host matchContents={{ vertical: true }} style={styles.progbar}>
         <Slider
           value={progress}

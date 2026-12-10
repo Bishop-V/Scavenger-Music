@@ -1,8 +1,8 @@
-import { Stack, useLocalSearchParams, router } from "expo-router";
-import { useEffect, useState } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
-import SongTile from "@/components/song/SongTile";
 import PlayButton from "@/components/player/PlayButton";
+import DeletePlaylistModal from "@/components/playlist/DeletePlaylistModal";
+import EmptyPlaylistMessage from "@/components/playlist/EmptyMessage";
+import SongModal from "@/components/song/SongModal";
+import SongTile from "@/components/song/SongTile";
 import {
   deletePlaylist,
   deleteSongFromPlaylist,
@@ -11,10 +11,11 @@ import {
 import { getSongs } from "@/data/songs";
 import { useTheme } from "@/style/global";
 import { AppIcon } from "@/style/icon";
-import type { Song } from "@/types/Song";
 import type { Playlist } from "@/types/Playlist";
-import SongModal from "@/components/song/SongModal";
-import DeletePlaylistModal from "@/components/playlist/DeletePlaylistModal";
+import type { Song } from "@/types/Song";
+import { router, Stack, useLocalSearchParams } from "expo-router";
+import { useEffect, useState } from "react";
+import { Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
 
 export default function PlaylistPage() {
   const t = useTheme();
@@ -30,6 +31,7 @@ export default function PlaylistPage() {
   const [selectedPlaylist, setSelectedPlaylist] = useState<Playlist | null>(
     null,
   );
+  const [songsLoaded, setSongsLoaded] = useState(false);
 
   async function handleDelete() {
     //Just in case
@@ -79,6 +81,7 @@ export default function PlaylistPage() {
         setTitle(selected?.title ?? "Playlist not found");
         setSongs(tracks);
         setSelectedPlaylist(selected ?? null);
+        setSongsLoaded(true);
       })
       .catch(console.error);
 
@@ -136,13 +139,17 @@ export default function PlaylistPage() {
           )}
         </View>
         <View style={styles.songList}>
-          {songs.map((song, index) => (
-            <SongTile
-              key={`${song.id}-${index}`}
-              song={song}
-              onMenuPress={setMenuSong}
-            />
-          ))}
+          {songsLoaded && songs.length === 0 ? (
+            <EmptyPlaylistMessage />
+          ) : (
+            songs.map((song, index) => (
+              <SongTile
+                key={`${song.id}-${index}`}
+                song={song}
+                onMenuPress={setMenuSong}
+              />
+            ))
+          )}
         </View>
       </ScrollView>
     </View>

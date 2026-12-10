@@ -113,7 +113,10 @@ export default function PlaylistPage() {
         <View style={[styles.controls, { backgroundColor: t.sectionBg }]}>
           <View style={styles.controlsLeft}>
             {songs.length === 0 ? (
-              <Pressable onPress={() => Alert.alert("Playlist is empty")}>
+              <Pressable
+                style={styles.iconButton}
+                onPress={() => Alert.alert("Playlist is empty")}
+              >
                 <AppIcon size={27} name="play" />
               </Pressable>
             ) : (
@@ -124,7 +127,10 @@ export default function PlaylistPage() {
           </View>
           {canEdit && (
             <View style={styles.controlsRight}>
-              <Pressable onPress={() => setDeleteOpen(true)}>
+              <Pressable
+                style={styles.iconButton}
+                onPress={() => setDeleteOpen(true)}
+              >
                 <AppIcon size={27} name="trash-can" />
               </Pressable>
             </View>
@@ -159,7 +165,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    paddingHorizontal: 20,
+    paddingHorizontal: 12,
     paddingBottom: 15,
     paddingTop: 10,
   },
@@ -170,5 +176,11 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     gap: 20,
+  },
+  iconButton: {
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: "center",
+    justifyContent: "center",
   },
 });

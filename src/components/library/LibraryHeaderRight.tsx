@@ -32,8 +32,8 @@ export function LibraryHeaderRight({ onAdd }: { onAdd: () => void }) {
         )}
       </Pressable>
 
-      <Pressable>
-        <AppIcon onPress={onAdd} name="plus" />
+      <Pressable onPress={onAdd} style={styles.button}>
+        <AppIcon name="plus" />
       </Pressable>
     </View>
   );

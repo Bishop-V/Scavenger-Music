@@ -1,4 +1,4 @@
-import { Pressable } from "react-native";
+import { Pressable, StyleSheet } from "react-native";
 import { AppIcon } from "@/style/icon";
 import { usePlayback } from "@/context/PlaybackContext";
 import { Song } from "@/types/Song";
@@ -31,7 +31,7 @@ export default function PlayButton({ size, songs }: Props) {
   }
 
   return (
-    <Pressable onPress={() => handlePress()}>
+    <Pressable style={styles.button} onPress={() => handlePress()}>
       <AppIcon
         name={isCurrent && status.playing ? "pause" : "play"}
         size={size}
@@ -39,3 +39,12 @@ export default function PlayButton({ size, songs }: Props) {
     </Pressable>
   );
 }
+
+const styles = StyleSheet.create({
+  button: {
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+});

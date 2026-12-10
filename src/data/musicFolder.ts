@@ -8,13 +8,25 @@ import type { Playlist } from "@/types/Playlist";
 
 export async function handleLibraryRefresh(folderUri?: string) {
   const uri = folderUri ?? (await AsyncStorage.getItem("libraryFolder"));
+  const fileExtensions = [
+    ".mp3",
+    ".m4a",
+    ".aac",
+    ".flac",
+    ".ogg",
+    ".opus",
+    ".wav",
+  ];
   if (!uri) return;
 
   const folder = new Directory(uri);
   const songs: Record<string, Song> = {};
 
   for (const file of folder.list()) {
-    if (file instanceof File && file.extension.toLowerCase() === ".mp3") {
+    if (
+      file instanceof File &&
+      fileExtensions.includes(file.extension.toLowerCase())
+    ) {
       songs[file.uri] = {
         id: file.uri,
         sourceUri: file.uri,

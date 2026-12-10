@@ -4,7 +4,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export const colors = {
   crow: {
-    bg: "#000",
+    bg: "#101113",
     isDark: true,
     sectionBg: "#18191C",
     text: "#fff",
@@ -15,7 +15,7 @@ export const colors = {
     cardBorder: "#2D2F33",
   },
   magpie: {
-    bg: "#000",
+    bg: "#0B1118",
     isDark: true,
     sectionBg: "#10161E",
     text: "#F6F8FB",

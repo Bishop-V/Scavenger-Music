@@ -8,11 +8,12 @@ import { useTheme } from "@/style/global";
 import { AppIcon } from "@/style/icon";
 import { AppText } from "@/style/text";
 import { router } from "expo-router";
-import { Pressable, StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View, useWindowDimensions } from "react-native";
 
 export default function NowPlaying() {
   const t = useTheme();
   const { status, currentSong } = usePlayback();
+  const { width } = useWindowDimensions();
 
   return (
     <View style={[styles.main, { backgroundColor: t.sectionBg }]}>
@@ -22,27 +23,29 @@ export default function NowPlaying() {
         </Pressable>
       </View>
       <View style={styles.player}>
-        <SongArt size={200}></SongArt>
-        <View>
-          <AppText title>{currentSong?.title}</AppText>
-          <AppText>
-            {[currentSong?.album, currentSong?.artist]
-              .filter(Boolean)
-              .join(" - ")}
-          </AppText>
-        </View>
-        <View style={styles.songProgress}>
-          {/* TODO figure out the seconds */}
-          {/* might get rid of seconds */}
-          {/* <AppText>{status.currentTime.toFixed(0)}</AppText> */}
-          <ProgressBar />
-          {/* <AppText>{status.duration.toFixed(0)}</AppText> */}
-        </View>
+        <SongArt uri={currentSong?.albumArt} size={width * 0.9}></SongArt>
+        <View style={styles.bottomPlayer}>
+          <View>
+            <AppText title>{currentSong?.title}</AppText>
+            <AppText>
+              {[currentSong?.album, currentSong?.artist]
+                .filter(Boolean)
+                .join(" - ")}
+            </AppText>
+          </View>
+          <View style={styles.songProgress}>
+            {/* TODO figure out the seconds */}
+            {/* might get rid of seconds */}
+            {/* <AppText>{status.currentTime.toFixed(0)}</AppText> */}
+            <ProgressBar />
+            {/* <AppText>{status.duration.toFixed(0)}</AppText> */}
+          </View>
 
-        <View style={styles.playerButtons}>
-          <PreviousButton size={60} />
-          <PlayButton size={60} />
-          <NextButton size={60} />
+          <View style={styles.playerButtons}>
+            <PreviousButton size={60} />
+            <PlayButton size={60} />
+            <NextButton size={60} />
+          </View>
         </View>
       </View>
     </View>
@@ -60,10 +63,12 @@ const styles = StyleSheet.create({
     padding: 8,
   },
   player: {
+    flex: 1,
     justifyContent: "center",
     display: "flex",
     alignItems: "center",
     gap: 10,
+    paddingHorizontal: "5%",
   },
   playerButtons: {
     justifyContent: "center",
@@ -77,5 +82,9 @@ const styles = StyleSheet.create({
   },
   songProgress: {
     flexDirection: "row",
+  },
+  bottomPlayer: {
+    display: "flex",
+    alignItems: "center",
   },
 });

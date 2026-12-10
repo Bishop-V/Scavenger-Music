@@ -20,7 +20,6 @@ export default function SongArt({
       />
     );
   }
-
   return (
     <View
       style={[
@@ -29,11 +28,10 @@ export default function SongArt({
         { width: size, backgroundColor: t.card },
       ]}
     >
-      <AppIcon name="music" color={t.mutedText} />
+      <AppIcon name="music" size={size * 0.4} color={t.mutedText} />
     </View>
   );
 }
-
 const styles = StyleSheet.create({
   main: {
     aspectRatio: 1,

@@ -1,11 +1,11 @@
 {
   "expo": {
     "name": "Scavenger Music",
-    "slug": "Unisono",
+    "slug": "scavenger-music",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "unisono",
+    "scheme": "scavengermusic",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"
@@ -24,7 +24,7 @@
         "android.permission.FOREGROUND_SERVICE",
         "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
       ],
-      "package": "com.anonymous.Unisono"
+      "package": "com.anonymous.scavengermusic"
     },
     "web": {
       "output": "static",

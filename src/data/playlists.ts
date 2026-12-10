@@ -13,7 +13,9 @@ export async function getUserPlaylists(): Promise<Playlist[]> {
 }
 
 export function createPlaylist(title: string): Playlist[] {
-  const data: { playlists: Playlist[] } = JSON.parse(file.textSync());
+  const data: { playlists: Playlist[] } = file.exists
+    ? JSON.parse(file.textSync())
+    : { playlists: [] };
 
   data.playlists.push({
     id: randomUUID(),
@@ -21,6 +23,7 @@ export function createPlaylist(title: string): Playlist[] {
     songIds: [],
   });
 
+  if (!file.exists) file.create();
   file.write(JSON.stringify(data));
   return data.playlists;
 }

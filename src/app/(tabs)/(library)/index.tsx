@@ -1,17 +1,20 @@
-import { Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
-import { useTheme } from "@/style/global";
 import LibraryCard from "@/components/library/LibraryCard";
-import { useCallback, useLayoutEffect, useState } from "react";
-import { useFocusEffect, useNavigation } from "expo-router";
-import { createPlaylist, getUserPlaylists } from "@/data/playlists";
-import type { Playlist } from "@/types/Playlist";
-import { AppText, AppTextInput } from "@/style/text";
 import LibraryHeaderRight from "@/components/library/LibraryHeaderRight";
+import WelcomeMessage from "@/components/library/WelcomeMessage";
+import { createPlaylist, getUserPlaylists } from "@/data/playlists";
+import { useTheme } from "@/style/global";
+import { AppText, AppTextInput } from "@/style/text";
+import type { Playlist } from "@/types/Playlist";
+import { useFocusEffect, useNavigation } from "expo-router";
+import { useCallback, useLayoutEffect, useState } from "react";
+import { Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
+
 export default function Library() {
   const t = useTheme();
   const [playlists, setPlaylists] = useState<Playlist[]>([]);
   const [playlistName, setPlaylistName] = useState("");
   const [newPlaylistOpen, setNewPlaylistOpen] = useState(false);
+  const [playlistsLoaded, setPlaylistsLoaded] = useState(false);
   const navigation = useNavigation();
 
   //This is literally only needed so that we can pass a call to the header button
@@ -30,7 +33,10 @@ export default function Library() {
 
       getUserPlaylists()
         .then((savedPlaylists) => {
-          if (active) setPlaylists(savedPlaylists);
+          if (active) {
+            setPlaylists(savedPlaylists);
+            setPlaylistsLoaded(true);
+          }
         })
         .catch(console.error);
 
@@ -51,6 +57,8 @@ export default function Library() {
       console.error("Could not save playlist", error);
     }
   }
+
+  const showWelcome = playlistsLoaded && playlists.length === 0;
 
   return (
     <ScrollView style={[styles.main, { backgroundColor: t.bg }]}>
@@ -110,21 +118,25 @@ export default function Library() {
           </View>
         </View>
       </Modal>
-      {playlists.map((playlist) => (
-        <LibraryCard
-          key={playlist.id}
-          icon={
-            playlist.id === "all-songs"
-              ? "music-accidental-sharp"
-              : "playlist-music"
-          }
-          title={playlist.title}
-          href={{
-            pathname: "/playlist/[playlist]",
-            params: { playlist: playlist.id },
-          }}
-        />
-      ))}
+      {showWelcome ? (
+        <WelcomeMessage />
+      ) : (
+        playlists.map((playlist) => (
+          <LibraryCard
+            key={playlist.id}
+            icon={
+              playlist.id === "all-songs"
+                ? "music-accidental-sharp"
+                : "playlist-music"
+            }
+            title={playlist.title}
+            href={{
+              pathname: "/playlist/[playlist]",
+              params: { playlist: playlist.id },
+            }}
+          />
+        ))
+      )}
     </ScrollView>
   );
 }

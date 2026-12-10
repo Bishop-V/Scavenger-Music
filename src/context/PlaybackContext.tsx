@@ -62,16 +62,22 @@ export function PlaybackProvider({ children }: PropsWithChildren) {
   useEffect(() => {
     if (!currentSong) return;
 
-    setRecentlyPlayed((prevList) => {
-      const updatedRecentList = [
-        currentSong.id,
-        ...prevList.filter((id) => id !== currentSong.id),
-      ].slice(0, 20);
+    AsyncStorage.getItem("recentlyPlayed")
+      .then((savedSongs) => {
+        const prevList: string[] = savedSongs ? JSON.parse(savedSongs) : [];
+        const updatedRecentList = [
+          currentSong.id,
+          ...prevList.filter((id) => id !== currentSong.id),
+        ].slice(0, 20);
 
-      AsyncStorage.setItem("recentlyPlayed", JSON.stringify(updatedRecentList));
-      return updatedRecentList;
-    });
-  }, [currentSong?.id]);
+        setRecentlyPlayed(updatedRecentList);
+        return AsyncStorage.setItem(
+          "recentlyPlayed",
+          JSON.stringify(updatedRecentList),
+        );
+      })
+      .catch(console.error);
+  }, [currentSong]);
 
   //takes either a Playlist or an Array of songs.
   async function playSongs(input: Playlist | Song[]) {

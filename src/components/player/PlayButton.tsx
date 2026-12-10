@@ -1,4 +1,4 @@
-import { StyleSheet, Pressable } from "react-native";
+import { Pressable } from "react-native";
 import { AppIcon } from "@/style/icon";
 import { usePlayback } from "@/context/PlaybackContext";
 import { Song } from "@/types/Song";
@@ -39,5 +39,3 @@ export default function PlayButton({ size, songs }: Props) {
     </Pressable>
   );
 }
-
-const styles = StyleSheet.create({});

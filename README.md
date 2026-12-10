@@ -2,9 +2,8 @@
 
 Scavenger Music is an Android music app made with React. It is designed for
 organizing and playing music stored locally. You can browse playlists and songs
-in the Library, search for music on the Search page, and find a currated
-selection on the Home page. The app comes with scavenger inspired themes that
-may be swapped between in settings.
+in the Library and search for music on the Search page. The app comes with
+scavenger inspired themes that may be swapped between in settings.
 
 Our app is themed around Scavengers (In particular, Necrophages) since you need
 to "scavenge" music for use in the app.

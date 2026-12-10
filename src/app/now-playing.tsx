@@ -24,8 +24,8 @@ export default function NowPlaying() {
       </View>
       <View style={styles.player}>
         <SongArt uri={currentSong?.albumArt} size={width * 0.9}></SongArt>
-        <View style={styles.bottomPlayer}>
-          <View>
+        <View style={styles.playerInfo}>
+          <View style={styles.playerText}>
             <AppText title>{currentSong?.title}</AppText>
             <AppText>
               {[currentSong?.album, currentSong?.artist]
@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     display: "flex",
     alignItems: "center",
-    gap: 10,
+    gap: "3%",
     paddingHorizontal: "5%",
   },
   playerButtons: {
@@ -83,8 +83,14 @@ const styles = StyleSheet.create({
   songProgress: {
     flexDirection: "row",
   },
-  bottomPlayer: {
+  playerInfo: {
     display: "flex",
-    alignItems: "center",
+    gap: "3%",
+    width: "100%",
+  },
+  playerText: {
+    display: "flex",
+    gap: "4%",
+    justifyContent: "space-between",
   },
 });

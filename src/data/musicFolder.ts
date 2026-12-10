@@ -5,7 +5,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Directory, File, Paths } from "expo-file-system";
 import type { Song } from "@/types/Song";
 import type { Playlist } from "@/types/Playlist";
-
+import { parseBuffer } from "music-metadata";
 export async function handleLibraryRefresh(folderUri?: string) {
   const uri = folderUri ?? (await AsyncStorage.getItem("libraryFolder"));
   const fileExtensions = [
@@ -27,10 +27,14 @@ export async function handleLibraryRefresh(folderUri?: string) {
       file instanceof File &&
       fileExtensions.includes(file.extension.toLowerCase())
     ) {
+      const { common } = await parseBuffer(await file.bytes());
+
       songs[file.uri] = {
         id: file.uri,
         sourceUri: file.uri,
-        title: file.name.replace(/\.[^.]+$/, ""),
+        title: common.title ?? file.name.replace(/\.[^.]+$/, ""),
+        artist: common.artist,
+        album: common.album,
       };
     }
   }

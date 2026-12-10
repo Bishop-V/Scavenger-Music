@@ -9,14 +9,6 @@ import PlayButton from "./PlayButton";
 import PreviousButton from "./PreviousButton";
 import ProgressBar from "./ProgressBar";
 export default function PlayerBar() {
-  function maxTitleLength(title: String) {
-    // idk why but the lower the number more characters show, it works this way
-    const maxLength: number = 6;
-    if (title.length <= maxLength) return title;
-    // I put the math in wrong I think but it works really well this way
-    return title.slice(0, title.length - maxLength - 3) + "...";
-  }
-
   const { status, currentSong } = usePlayback();
   const t = useTheme();
 
@@ -33,9 +25,11 @@ export default function PlayerBar() {
       <View style={[styles.controls]}>
         <View style={styles.playerLeft}>
           <SongArt uri={currentSong?.albumArt} />
-          <View>
-            <AppText title>{maxTitleLength(currentSong?.title ?? "")}</AppText>
-            <AppText>
+          <View style={styles.songTitle}>
+            <AppText title numberOfLines={1}>
+              {currentSong?.title ?? ""}
+            </AppText>
+            <AppText numberOfLines={1}>
               {[currentSong?.album, currentSong?.artist]
                 .filter(Boolean)
                 .join(" - ")}
@@ -43,9 +37,7 @@ export default function PlayerBar() {
           </View>
         </View>
         <View style={styles.playerRight}>
-          <PreviousButton />
-          <PlayButton />
-          <NextButton />
+          <PlayButton size={25} />
         </View>
       </View>
       <View style={styles.progressBar}>
@@ -69,6 +61,7 @@ const styles = StyleSheet.create({
     paddingTop: 12,
   },
   playerLeft: {
+    flex: 1,
     flexDirection: "row",
     gap: 12,
     height: "100%",

@@ -27,6 +27,7 @@ export async function handleLibraryRefresh(folderUri?: string) {
       file instanceof File &&
       fileExtensions.includes(file.extension.toLowerCase())
     ) {
+      //https://www.npmjs.com/package/music-metadata
       const { common } = await parseBuffer(await file.bytes());
 
       songs[file.uri] = {

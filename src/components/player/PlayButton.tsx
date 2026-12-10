@@ -11,10 +11,14 @@ type Props = {
 
 //Takes either a song, playlist, or an array of songs.
 export default function PlayButton({ size, songs }: Props) {
-  const { togglePlay, status, playSongs } = usePlayback();
+  const { togglePlay, status, playSongs, playlistId } = usePlayback();
+
+  const isCurrent =
+    !songs ||
+    (!Array.isArray(songs) && "songIds" in songs && songs.id === playlistId);
 
   function handlePress() {
-    if (!songs || status.playing) {
+    if (isCurrent) {
       togglePlay();
       return;
     }
@@ -28,7 +32,10 @@ export default function PlayButton({ size, songs }: Props) {
 
   return (
     <Pressable onPress={() => handlePress()}>
-      <AppIcon name={status.playing ? "pause" : "play"} size={size} />
+      <AppIcon
+        name={isCurrent && status.playing ? "pause" : "play"}
+        size={size}
+      />
     </Pressable>
   );
 }

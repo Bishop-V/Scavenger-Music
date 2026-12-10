@@ -1,4 +1,4 @@
-import PlayerPopup from "@/components/player/PlayerPopup";
+import PlayerBar from "@/components/player/PlayerBar";
 import { useTheme } from "@/style/global";
 import { AppIcon } from "@/style/icon";
 import { useFontStyles } from "@/style/text";
@@ -14,7 +14,7 @@ export default function TabLayout() {
     <Tabs
       tabBar={(props) => (
         <View>
-          <PlayerPopup />
+          <PlayerBar />
           <BottomTabBar {...props} />
         </View>
       )}
@@ -56,7 +56,6 @@ export default function TabLayout() {
         name="search"
         options={{
           title: "Search",
-          headerTitle: "",
           tabBarIcon: ({ color, focused }) => (
             <View style={[styles.focusPill, focused && focusHighlight]}>
               <AppIcon name="magnify" color={color} />

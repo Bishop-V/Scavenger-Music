@@ -7,7 +7,7 @@ import { AppText } from "@/style/text";
 import { Song } from "@/types/Song";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { ScrollView, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import SongModal from "@/components/song/SongModal";
 
 export default function Search() {
@@ -44,15 +44,15 @@ export default function Search() {
     .filter((song): song is Song => song !== undefined);
 
   return (
-    <View style={{ flex: 1, backgroundColor: t.bg }}>
+    <View style={[styles.main, { backgroundColor: t.bg }]}>
       <SearchBar value={search} onChangeText={setSearch} />
       {menuSong && (
         <SongModal song={menuSong} onClose={() => setMenuSong(null)} />
       )}
-      <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps="handled">
+      <ScrollView style={styles.list} keyboardShouldPersistTaps="handled">
         {search === "" ? (
           <>
-            <AppText style={{ color: t.mutedText, marginTop: 24 }}>
+            <AppText style={[styles.heading, { color: t.mutedText }]}>
               Recently Played
             </AppText>
             {recentlyPlayedSongs.map((song) => (
@@ -60,11 +60,28 @@ export default function Search() {
             ))}
           </>
         ) : (
-          searchResults.map((song) => (
-            <SongTile key={song.id} song={song} onMenuPress={setMenuSong} />
-          ))
+          <>
+            <AppText style={[styles.heading, { color: t.mutedText }]}>
+              Results
+            </AppText>
+            {searchResults.map((song) => (
+              <SongTile key={song.id} song={song} onMenuPress={setMenuSong} />
+            ))}
+          </>
         )}
       </ScrollView>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  main: {
+    flex: 1,
+  },
+  list: {
+    flex: 1,
+  },
+  heading: {
+    marginTop: 24,
+  },
+});

@@ -8,16 +8,7 @@ import NextButton from "./NextButton";
 import PlayButton from "./PlayButton";
 import PreviousButton from "./PreviousButton";
 import ProgressBar from "./ProgressBar";
-//import ProgressBar from "./ProgressBar";
-export default function PlayerPopup() {
-  function maxTitleLength(title: String) {
-    // idk why but the lower the number more characters show, it works this way
-    const maxLength: number = 6;
-    if (title.length <= maxLength) return title;
-    // I put the math in wrong I think but it works really well this way
-    return title.slice(0, title.length - maxLength - 3) + "...";
-  }
-
+export default function PlayerBar() {
   const { status, currentSong } = usePlayback();
   const t = useTheme();
 
@@ -34,9 +25,11 @@ export default function PlayerPopup() {
       <View style={[styles.controls]}>
         <View style={styles.playerLeft}>
           <SongArt uri={currentSong?.albumArt} />
-          <View>
-            <AppText title>{maxTitleLength(currentSong?.title ?? "")}</AppText>
-            <AppText>
+          <View style={styles.songTitle}>
+            <AppText title numberOfLines={1}>
+              {currentSong?.title ?? ""}
+            </AppText>
+            <AppText numberOfLines={1}>
               {[currentSong?.album, currentSong?.artist]
                 .filter(Boolean)
                 .join(" - ")}
@@ -44,12 +37,10 @@ export default function PlayerPopup() {
           </View>
         </View>
         <View style={styles.playerRight}>
-          <PreviousButton />
-          <PlayButton />
-          <NextButton />
+          <PlayButton size={25} />
         </View>
       </View>
-      <View style={[{ width: "100%", paddingBottom: 8 }]}>
+      <View style={styles.progressBar}>
         <ProgressBar />
       </View>
     </Pressable>
@@ -58,27 +49,34 @@ export default function PlayerPopup() {
 
 const styles = StyleSheet.create({
   main: {
-    paddingHorizontal: "2%",
+    paddingHorizontal: "3%",
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
   },
   controls: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    height: 64,
+    height: 50,
+    paddingTop: 12,
   },
   playerLeft: {
+    flex: 1,
     flexDirection: "row",
-    gap: "4%",
+    gap: 12,
     height: "100%",
     alignItems: "center",
   },
   playerRight: {
     flexDirection: "row",
-    gap: "4%",
+    gap: 10,
     height: "100%",
     alignItems: "center",
   },
   songTitle: {
     flex: 1,
+  },
+  progressBar: {
+    width: "100%",
   },
 });

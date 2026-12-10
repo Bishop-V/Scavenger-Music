@@ -1,16 +1,8 @@
 import { Stack, useLocalSearchParams, router } from "expo-router";
 import { useEffect, useState } from "react";
-import {
-  Alert,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import SongTile from "@/components/song/SongTile";
 import PlayButton from "@/components/player/PlayButton";
-import { usePlayback } from "@/context/PlaybackContext";
 import {
   deletePlaylist,
   deleteSongFromPlaylist,
@@ -19,26 +11,11 @@ import {
 import { getSongs } from "@/data/songs";
 import { useTheme } from "@/style/global";
 import { AppIcon } from "@/style/icon";
-import PlayerPopup from "@/components/player/PlayerPopup";
+import PlayerBar from "@/components/player/PlayerBar";
 import type { Song } from "@/types/Song";
+import type { Playlist } from "@/types/Playlist";
 import SongModal from "@/components/song/SongModal";
-
-function PlaylistStatus() {
-  const { status } = usePlayback();
-  return (
-    <View>
-      <Text style={{ color: "white" }}>
-        Track: {status.currentIndex + 1} / {status.trackCount}
-      </Text>
-      <Text style={{ color: "white" }}>
-        Time: {status.currentTime}s / {status.duration}s
-      </Text>
-      <Text style={{ color: "white" }}>
-        Playing: {status.playing ? "Yes" : "No"}
-      </Text>
-    </View>
-  );
-}
+import DeletePlaylistModal from "@/components/playlist/DeletePlaylistModal";
 
 export default function PlaylistPage() {
   const t = useTheme();
@@ -50,6 +27,10 @@ export default function PlaylistPage() {
   const [title, setTitle] = useState("Playlist");
   const [songs, setSongs] = useState<Song[]>([]);
   const [menuSong, setMenuSong] = useState<Song | null>(null);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [selectedPlaylist, setSelectedPlaylist] = useState<Playlist | null>(
+    null,
+  );
 
   async function handleDelete() {
     //Just in case
@@ -98,6 +79,7 @@ export default function PlaylistPage() {
 
         setTitle(selected?.title ?? "Playlist not found");
         setSongs(tracks);
+        setSelectedPlaylist(selected ?? null);
       })
       .catch(console.error);
 
@@ -113,6 +95,13 @@ export default function PlaylistPage() {
           headerStyle: { backgroundColor: t.sectionBg },
         }}
       />
+      {deleteOpen && (
+        <DeletePlaylistModal
+          title={title}
+          onClose={() => setDeleteOpen(false)}
+          onDelete={handleDelete}
+        />
+      )}
       {menuSong && (
         <SongModal
           song={menuSong}
@@ -123,11 +112,19 @@ export default function PlaylistPage() {
       <ScrollView>
         <View style={[styles.controls, { backgroundColor: t.sectionBg }]}>
           <View style={styles.controlsLeft}>
-            <PlayButton size={27} songs={songs} />
+            {songs.length === 0 ? (
+              <Pressable onPress={() => Alert.alert("Playlist is empty")}>
+                <AppIcon size={27} name="play" />
+              </Pressable>
+            ) : (
+              selectedPlaylist && (
+                <PlayButton size={27} songs={selectedPlaylist} />
+              )
+            )}
           </View>
           {canEdit && (
             <View style={styles.controlsRight}>
-              <Pressable onPress={handleDelete}>
+              <Pressable onPress={() => setDeleteOpen(true)}>
                 <AppIcon size={27} name="trash-can" />
               </Pressable>
               <Pressable>
@@ -146,8 +143,7 @@ export default function PlaylistPage() {
           ))}
         </View>
       </ScrollView>
-      <PlaylistStatus />
-      <PlayerPopup />
+      <PlayerBar />
     </View>
   );
 }

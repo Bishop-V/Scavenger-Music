@@ -3,21 +3,22 @@ import type { Playlist } from "@/types/Playlist";
 import type { Song } from "@/types/Song";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
-    useAudioPlaylist,
-    useAudioPlaylistStatus,
-    type AudioPlaylistStatus,
+  useAudioPlaylist,
+  useAudioPlaylistStatus,
+  type AudioPlaylistStatus,
 } from "expo-audio";
 import {
-    createContext,
-    useContext,
-    useEffect,
-    useState,
-    type PropsWithChildren,
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type PropsWithChildren,
 } from "react";
 
 type Playback = {
   status: AudioPlaylistStatus;
   currentSong: Song | undefined;
+  playlistId: Playlist["id"] | null;
   playSongs: (input: Playlist | Song[]) => void;
   togglePlay: () => void;
   previousTrack: () => void;
@@ -30,6 +31,7 @@ const PlaybackContext = createContext<Playback | null>(null);
 
 export function PlaybackProvider({ children }: PropsWithChildren) {
   const [queue, setQueue] = useState<Song[]>([]);
+  const [playlistId, setPlaylistId] = useState<Playlist["id"] | null>(null);
   const [recentlyPlayed, setRecentlyPlayed] = useState<string[]>([]);
 
   const player = useAudioPlaylist({
@@ -73,9 +75,14 @@ export function PlaybackProvider({ children }: PropsWithChildren) {
 
   //takes either a Playlist or an Array of songs.
   async function playSongs(input: Playlist | Song[]) {
-    const songs = Array.isArray(input) ? input : await getPlaylistSongs(input);
+    if (Array.isArray(input)) {
+      setPlaylistId(null);
+      setQueue(input);
+      return;
+    }
 
-    setQueue(songs);
+    setPlaylistId(input.id);
+    setQueue(await getPlaylistSongs(input));
   }
 
   function togglePlay() {
@@ -96,6 +103,7 @@ export function PlaybackProvider({ children }: PropsWithChildren) {
       value={{
         status,
         currentSong: queue[status.currentIndex],
+        playlistId,
         recentlyPlayed,
         playSongs,
         togglePlay,

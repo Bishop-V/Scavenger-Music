@@ -18,7 +18,9 @@ export default function WelcomeMessage() {
       </AppText>
       <Pressable
         style={[styles.button, { backgroundColor: t.primary }]}
-        onPress={() => router.navigate("/settings/library")}
+        onPress={() =>
+          router.navigate("/settings/library", { withAnchor: true })
+        }
       >
         <AppText title style={{ color: t.bg }}>
           Choose music folder
